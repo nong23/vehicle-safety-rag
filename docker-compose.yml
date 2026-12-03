@@ -1,6 +1,9 @@
 services:
   db:
     image: pgvector/pgvector:0.8.7-pg17-trixie
+    # Docker restarts it after an unexpected stop (laptop sleep, Docker Desktop restart),
+    # but not after a deliberate `docker compose stop`.
+    restart: unless-stopped
     environment:
       POSTGRES_USER: vsrag
       POSTGRES_PASSWORD: vsrag
