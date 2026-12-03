@@ -52,7 +52,6 @@ class AbstentionMetrics:
 def abstention_metrics(records: list[dict[str, Any]]) -> AbstentionMetrics:
     """Score abstentions. Each record has "should_abstain" (bool, from golden.jsonl) and
     "status" ("answered" or "abstained", from the pipeline). Any other status is an error."""
-    # Task 10: Nathan writes this.
     # An empty list is a valid input, and should return an AbstentionMetrics with all counts 0
     # and precision/recall None by the end of the function.
     correct, wrong, unsafe = 0, 0, 0
@@ -96,7 +95,6 @@ class Agreement:
 
 def agreement(pairs: list[tuple[bool, bool]]) -> Agreement:
     """Compare two graders' verdicts. Each pair is (first grader, second grader) for one item."""
-    # Task 10: Nathan writes this.
     for pair in pairs:
         if (
             not isinstance(pair, tuple)
