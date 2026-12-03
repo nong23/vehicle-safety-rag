@@ -225,3 +225,6 @@ data/
 # Test-set drafting: AI drafts and rejected questions stay out of the repo
 evals/golden_draft.jsonl
 evals/golden_rejected.jsonl
+
+# Separate environment for evals/ragas_check.py (see evals/requirements-ragas.txt)
+.venv-ragas/

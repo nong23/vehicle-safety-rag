@@ -46,3 +46,8 @@ plugins = ["pydantic.mypy"]
 [[tool.mypy.overrides]]
 module = ["pgvector.*"]
 ignore_missing_imports = true
+
+# Installed only in .venv-ragas (evals/requirements-ragas.txt), not in the project.
+[[tool.mypy.overrides]]
+module = ["ragas.*", "openai"]
+ignore_missing_imports = true
