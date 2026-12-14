@@ -5,10 +5,11 @@ meaning, don't ask the LLM at all. Gate 2 (claim gate) runs after the judge: dro
 claims the documents don't support, and abstain if too few survive.
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from vsrag.answer import Claim
-from vsrag.search import FusedHit
+from vsrag.search import FusedHit, SearchHit
 
 
 @dataclass(frozen=True)
@@ -23,7 +24,7 @@ class ClaimGateResult:
     kept_claims: tuple[Claim, ...]  # the supported claims, kept even when the gate fails
 
 
-def retrieval_gate(hits: list[FusedHit], min_similarity: float) -> GateResult:
+def retrieval_gate(hits: Sequence[SearchHit | FusedHit], min_similarity: float) -> GateResult:
     """Pass if the best vector similarity among `hits` is at least `min_similarity`."""
     # Task 7: Nathan writes this.
     # only hits that have a similarity

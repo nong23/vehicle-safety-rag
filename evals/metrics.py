@@ -9,6 +9,9 @@ Abstention: did the system refuse the right questions?
 
 Agreement: do two graders give the same yes/no verdicts? (judge vs. Ragas, judge vs. you)
     agreement            the 2x2 table, plain agreement, and Cohen's kappa
+
+Selective answering: how often is what the system shows right, and how often does it refuse?
+    selective_accuracy   refusal rate, accuracy of shown answers, and decision accuracy
 """
 
 from collections.abc import Iterable
@@ -122,4 +125,61 @@ def agreement(pairs: list[tuple[bool, bool]]) -> Agreement:
         only_second=only_second,
         rate=rate,
         kappa=kappa,
+    )
+
+
+@dataclass(frozen=True)
+class SelectiveAccuracy:
+    total: int  # questions scored
+    answered: int  # questions where an answer was shown
+    correct_answers: int  # shown answers that were right
+    refusal_rate: float | None  # abstained / total (None: no questions)
+    accuracy: float | None  # correct_answers / answered (None: nothing was shown)
+    decision_accuracy: float | None  # share that answered or abstained as they should
+
+
+def selective_accuracy(outcomes: list[dict[str, Any]]) -> SelectiveAccuracy:
+    """Score one threshold setting. Each outcome has "should_abstain" (bool), "status"
+    ("answered" or "abstained") and "correct": your hand label for the shown answer (bool),
+    or None when there is none.
+
+    A shown answer is right only if the question should be answered and you labeled it
+    correct. Answering a question that should be refused is always wrong, whatever its
+    label. An answered, should-answer question without a label is an error: scoring it
+    either way would be a guess.
+    """
+    # Task 11: Nathan writes this.
+    abstained = 0
+    answered = 0
+    correct_answers = 0
+    correct_decisions = 0
+    for outcome in outcomes:
+        if outcome["status"] not in ("answered", "abstained"):
+            raise ValueError(f"unexpected status found: {outcome['status']!r} in {outcome}")
+        if outcome["status"] == "abstained":
+            abstained += 1
+            if outcome["should_abstain"]:
+                correct_decisions += 1
+        else:  # answered
+            answered += 1
+            if outcome["should_abstain"]:
+                # answered when should abstain: always wrong, no label needed
+                continue
+            # should answer, so there must be a label for correctness
+            if outcome["correct"] is None:
+                raise ValueError(f"answered question without a correctness label: {outcome}")
+            correct_decisions += 1
+            if outcome["correct"]:
+                correct_answers += 1
+    total = abstained + answered
+    refusal_rate = abstained / total if total != 0 else None
+    accuracy = correct_answers / answered if answered != 0 else None
+    decision_accuracy = correct_decisions / total if total != 0 else None
+    return SelectiveAccuracy(
+        total=total,
+        answered=answered,
+        correct_answers=correct_answers,
+        refusal_rate=refusal_rate,
+        accuracy=accuracy,
+        decision_accuracy=decision_accuracy,
     )

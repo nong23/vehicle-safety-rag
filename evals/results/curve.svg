@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420" role="img" aria-labelledby="t d">
+<title id="t">Accuracy of shown answers against refusal rate</title>
+<desc id="d">Dev points for min_similarity 0.65 to 0.90, and the single test run at the chosen threshold. Values are in the table in REPORT.md.</desc>
+<style>
+  .surface{fill:#ffffff} .grid{stroke:#e7e7e7} .axis{stroke:#c2c2c2}
+  .ink{fill:#191919} .ink2{fill:#666666} .ring{stroke:#ffffff}
+  .dev{stroke:#257de0} .devfill{fill:#257de0} .testfill{fill:#f47230}
+  text{font:12px system-ui,-apple-system,'Segoe UI',sans-serif}
+  .title{font-size:14px;font-weight:600}
+  @media (prefers-color-scheme: dark){
+    .surface{fill:#191919} .grid{stroke:#303030} .axis{stroke:#474747}
+    .ink{fill:#efefef} .ink2{fill:#9c9c9c} .ring{stroke:#191919}
+    .dev{stroke:#338ced} .devfill{fill:#338ced} .testfill{fill:#e76624}
+  }</style>
+<rect class="surface" width="680" height="420"/>
+<text class="ink title" x="64" y="22">Accuracy of shown answers vs. refusal rate</text>
+<line class="grid" x1="64" x2="656" y1="364.0" y2="364.0" stroke-width="1"/>
+<text class="ink2" x="56" y="368.0" text-anchor="end">0.6</text>
+<line class="grid" x1="64" x2="656" y1="287.0" y2="287.0" stroke-width="1"/>
+<text class="ink2" x="56" y="291.0" text-anchor="end">0.7</text>
+<line class="grid" x1="64" x2="656" y1="210.0" y2="210.0" stroke-width="1"/>
+<text class="ink2" x="56" y="214.0" text-anchor="end">0.8</text>
+<line class="grid" x1="64" x2="656" y1="133.0" y2="133.0" stroke-width="1"/>
+<text class="ink2" x="56" y="137.0" text-anchor="end">0.9</text>
+<line class="grid" x1="64" x2="656" y1="56.0" y2="56.0" stroke-width="1"/>
+<text class="ink2" x="56" y="60.0" text-anchor="end">1.0</text>
+<line class="axis" x1="64" x2="656" y1="364" y2="364" stroke-width="1"/>
+<text class="ink2" x="64.0" y="382" text-anchor="middle">0.3</text>
+<text class="ink2" x="182.4" y="382" text-anchor="middle">0.4</text>
+<text class="ink2" x="300.8" y="382" text-anchor="middle">0.5</text>
+<text class="ink2" x="419.2" y="382" text-anchor="middle">0.6</text>
+<text class="ink2" x="537.6" y="382" text-anchor="middle">0.7</text>
+<text class="ink2" x="656.0" y="382" text-anchor="middle">0.8</text>
+<text class="ink2" x="360.0" y="408" text-anchor="middle">Refusal rate (share of questions refused)</text>
+<text class="ink2" transform="translate(16 210.0) rotate(-90)" text-anchor="middle">Accuracy of shown answers</text>
+<circle class="devfill ring" cx="70" cy="40" r="4" stroke-width="2"/>
+<text class="ink2" x="80" y="44">Dev (25 questions), one point per min_similarity setting</text>
+<circle class="testfill ring" cx="394" cy="40" r="5" stroke-width="2"/>
+<text class="ink2" x="404" y="44">Test (50 questions), run once at 0.82</text>
+<path class="dev" d="M182.4,210.0 L229.8,166.0 L324.5,184.3 L371.8,196.0 L419.2,210.0 L466.6,227.1 L513.9,248.5 L561.3,276.0" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="devfill ring" cx="182.4" cy="210.0" r="4" stroke-width="2"><title>min_similarity 0.65–0.80: refusal 0.40, accuracy 0.800 (12/15)</title></circle>
+<text class="ink" x="190.4" y="200.0">0.65–0.80</text>
+<circle class="devfill ring" cx="229.8" cy="166.0" r="4" stroke-width="2"><title>min_similarity 0.81–0.83: refusal 0.44, accuracy 0.857 (12/14)</title></circle>
+<text class="ink" x="237.8" y="154.0">0.81–0.83 (chosen band)</text>
+<circle class="devfill ring" cx="324.5" cy="184.3" r="4" stroke-width="2"><title>min_similarity 0.84: refusal 0.52, accuracy 0.833 (10/12)</title></circle>
+<circle class="devfill ring" cx="371.8" cy="196.0" r="4" stroke-width="2"><title>min_similarity 0.85–0.86: refusal 0.56, accuracy 0.818 (9/11)</title></circle>
+<circle class="devfill ring" cx="419.2" cy="210.0" r="4" stroke-width="2"><title>min_similarity 0.87: refusal 0.60, accuracy 0.800 (8/10)</title></circle>
+<circle class="devfill ring" cx="466.6" cy="227.1" r="4" stroke-width="2"><title>min_similarity 0.88: refusal 0.64, accuracy 0.778 (7/9)</title></circle>
+<circle class="devfill ring" cx="513.9" cy="248.5" r="4" stroke-width="2"><title>min_similarity 0.89: refusal 0.68, accuracy 0.750 (6/8)</title></circle>
+<circle class="devfill ring" cx="561.3" cy="276.0" r="4" stroke-width="2"><title>min_similarity 0.90: refusal 0.72, accuracy 0.714 (5/7)</title></circle>
+<text class="ink" x="569.3" y="266.0">0.90</text>
+<circle class="testfill ring" cx="206.1" cy="135.7" r="5" stroke-width="2"><title>Test at 0.82: refusal 0.42, accuracy 0.897 (26/29)</title></circle>
+<text class="ink" x="215.1" y="127.7">Test, 0.897</text>
+</svg>

@@ -1,0 +1,2785 @@
+[
+ {
+  "mode": "keyword",
+  "variant": "-",
+  "questions": 17,
+  "recall@5": 0.3382352941176471,
+  "recall@10": 0.38725490196078427,
+  "mrr": 0.3790849673202614,
+  "median_ms": 8.3,
+  "per_question": [
+   {
+    "id": "a01",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 2.7,
+    "ranked": [],
+    "relevant": [
+     "complaint:11563700",
+     "complaint:11593791",
+     "complaint:11558787"
+    ]
+   },
+   {
+    "id": "a04",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 39.2,
+    "ranked": [
+     "recall:25V685000",
+     "complaint:11582986",
+     "complaint:11553567",
+     "complaint:11584464",
+     "complaint:11582544",
+     "complaint:11619007",
+     "complaint:11493422",
+     "complaint:11576986",
+     "complaint:11565569",
+     "complaint:11360592"
+    ],
+    "relevant": [
+     "complaint:11594366",
+     "complaint:11630225",
+     "complaint:11590774"
+    ]
+   },
+   {
+    "id": "a07",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 11.2,
+    "ranked": [
+     "complaint:11611178"
+    ],
+    "relevant": [
+     "complaint:11549085",
+     "complaint:11611756",
+     "complaint:11613158"
+    ]
+   },
+   {
+    "id": "a10",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 8.1,
+    "ranked": [
+     "complaint:11579335",
+     "complaint:11614722",
+     "complaint:11545059",
+     "complaint:11553505",
+     "complaint:11610449",
+     "complaint:11539738",
+     "complaint:11587518",
+     "complaint:11594004",
+     "complaint:11548111",
+     "complaint:11621035"
+    ],
+    "relevant": [
+     "complaint:11603735",
+     "complaint:11510688",
+     "complaint:11477642"
+    ]
+   },
+   {
+    "id": "a13",
+    "recall@5": 0.25,
+    "recall@10": 0.25,
+    "rr": 1.0,
+    "ms": 15.4,
+    "ranked": [
+     "recall:18V795000",
+     "complaint:11489151",
+     "complaint:11569093",
+     "complaint:11479280",
+     "complaint:11568287",
+     "complaint:11461344",
+     "complaint:11448937",
+     "complaint:11426981",
+     "complaint:11609372",
+     "complaint:11584161"
+    ],
+    "relevant": [
+     "complaint:11491396",
+     "complaint:11496045",
+     "complaint:11467677",
+     "recall:18V795000"
+    ]
+   },
+   {
+    "id": "a16",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 11.3,
+    "ranked": [
+     "complaint:11361710",
+     "complaint:11572503",
+     "complaint:11320909",
+     "complaint:11323047",
+     "complaint:11497618",
+     "complaint:11413815",
+     "complaint:11318160",
+     "complaint:11315528",
+     "complaint:11449534"
+    ],
+    "relevant": [
+     "complaint:11327256",
+     "complaint:11402938",
+     "complaint:11340438"
+    ]
+   },
+   {
+    "id": "a19",
+    "recall@5": 0.0,
+    "recall@10": 0.3333333333333333,
+    "rr": 0.1111111111111111,
+    "ms": 17.5,
+    "ranked": [
+     "complaint:11531182",
+     "complaint:11532868",
+     "complaint:11424335",
+     "complaint:11539878",
+     "complaint:11529494",
+     "complaint:11568377",
+     "complaint:11613448",
+     "complaint:11326584",
+     "complaint:11543174",
+     "complaint:11527597"
+    ],
+    "relevant": [
+     "complaint:11543174",
+     "complaint:11594746",
+     "complaint:11534948"
+    ]
+   },
+   {
+    "id": "a22",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 8.3,
+    "ranked": [
+     "complaint:11476185",
+     "complaint:11428876",
+     "complaint:11624506"
+    ],
+    "relevant": [
+     "complaint:11583037",
+     "complaint:11430055",
+     "complaint:11548965"
+    ]
+   },
+   {
+    "id": "a25",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 10.0,
+    "ranked": [],
+    "relevant": [
+     "complaint:11492242",
+     "complaint:11421554",
+     "complaint:11407267"
+    ]
+   },
+   {
+    "id": "a28",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 6.2,
+    "ranked": [
+     "complaint:11574767",
+     "complaint:11544171",
+     "complaint:11546154",
+     "complaint:11614592",
+     "complaint:11566314",
+     "complaint:11517018",
+     "complaint:11536369",
+     "complaint:11571139",
+     "complaint:11502397",
+     "complaint:11556695"
+    ],
+    "relevant": [
+     "complaint:11558906"
+    ]
+   },
+   {
+    "id": "a31",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 13.4,
+    "ranked": [
+     "recall:20V314000",
+     "recall:21V215000",
+     "recall:23V858000",
+     "complaint:11626580",
+     "complaint:11566127",
+     "complaint:11420135",
+     "complaint:11540922",
+     "complaint:11433081",
+     "complaint:11338010",
+     "complaint:11577498"
+    ],
+    "relevant": [
+     "recall:20V314000"
+    ]
+   },
+   {
+    "id": "a34",
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "rr": 0.3333333333333333,
+    "ms": 7.1,
+    "ranked": [
+     "complaint:11481488",
+     "complaint:11596539",
+     "recall:23V675000",
+     "complaint:11577513",
+     "complaint:11619064",
+     "complaint:11517162",
+     "recall:23V199000",
+     "complaint:11582046",
+     "complaint:11528777",
+     "recall:25V166000"
+    ],
+    "relevant": [
+     "recall:23V675000",
+     "recall:25V166000"
+    ]
+   },
+   {
+    "id": "a37",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 13.3,
+    "ranked": [
+     "recall:20V630000",
+     "complaint:11440767",
+     "complaint:11420078",
+     "recall:21V127000",
+     "recall:20V748000",
+     "recall:26V728000",
+     "complaint:11385986",
+     "complaint:11418256",
+     "complaint:11432312",
+     "complaint:11404447"
+    ],
+    "relevant": [
+     "recall:20V630000",
+     "recall:21V127000"
+    ]
+   },
+   {
+    "id": "a40",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 7.2,
+    "ranked": [
+     "recall:20V286000",
+     "complaint:11326341",
+     "complaint:11612737"
+    ],
+    "relevant": [
+     "recall:20V286000"
+    ]
+   },
+   {
+    "id": "a43",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 3.9,
+    "ranked": [
+     "recall:19V865000"
+    ],
+    "relevant": [
+     "recall:19V865000"
+    ]
+   },
+   {
+    "id": "t03",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 6.8,
+    "ranked": [
+     "complaint:11544586"
+    ],
+    "relevant": [
+     "complaint:11445622",
+     "complaint:11597744",
+     "complaint:11532896"
+    ]
+   },
+   {
+    "id": "t06",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 4.4,
+    "ranked": [
+     "recall:23V035000"
+    ],
+    "relevant": [
+     "recall:23V035000"
+    ]
+   }
+  ]
+ },
+ {
+  "mode": "vector",
+  "variant": "bge_plain",
+  "questions": 17,
+  "recall@5": 0.24019607843137253,
+  "recall@10": 0.27941176470588236,
+  "mrr": 0.20588235294117646,
+  "median_ms": 34.1,
+  "per_question": [
+   {
+    "id": "a01",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 28.8,
+    "ranked": [
+     "complaint:11551117",
+     "complaint:11549258",
+     "complaint:11575248",
+     "complaint:11618984",
+     "complaint:11581828",
+     "complaint:11510538",
+     "complaint:11598039",
+     "complaint:11568312",
+     "complaint:11480483",
+     "complaint:11594528"
+    ],
+    "relevant": [
+     "complaint:11563700",
+     "complaint:11593791",
+     "complaint:11558787"
+    ]
+   },
+   {
+    "id": "a04",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 29.3,
+    "ranked": [
+     "complaint:11617474",
+     "complaint:11483193",
+     "complaint:11619007",
+     "complaint:11617280",
+     "complaint:11360592",
+     "complaint:11568017",
+     "complaint:11596308",
+     "complaint:11605877",
+     "complaint:11614558",
+     "complaint:11607633"
+    ],
+    "relevant": [
+     "complaint:11594366",
+     "complaint:11630225",
+     "complaint:11590774"
+    ]
+   },
+   {
+    "id": "a07",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 26.6,
+    "ranked": [
+     "complaint:11583682",
+     "complaint:11611178",
+     "complaint:11602896",
+     "complaint:11551003",
+     "complaint:11619937",
+     "complaint:11550865",
+     "complaint:11538968",
+     "complaint:11590130",
+     "complaint:11522005",
+     "complaint:11603713"
+    ],
+    "relevant": [
+     "complaint:11549085",
+     "complaint:11611756",
+     "complaint:11613158"
+    ]
+   },
+   {
+    "id": "a10",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 145.5,
+    "ranked": [
+     "complaint:11613690",
+     "complaint:11508709",
+     "complaint:11602404",
+     "complaint:11614722",
+     "complaint:11527093",
+     "complaint:11587978",
+     "complaint:11508412",
+     "complaint:11555298",
+     "complaint:11354098",
+     "complaint:11475914"
+    ],
+    "relevant": [
+     "complaint:11603735",
+     "complaint:11510688",
+     "complaint:11477642"
+    ]
+   },
+   {
+    "id": "a13",
+    "recall@5": 0.25,
+    "recall@10": 0.25,
+    "rr": 0.3333333333333333,
+    "ms": 71.5,
+    "ranked": [
+     "complaint:11534444",
+     "complaint:11569093",
+     "recall:18V795000",
+     "complaint:11479280",
+     "complaint:11595714",
+     "complaint:11580001",
+     "complaint:11503167",
+     "complaint:11607725",
+     "complaint:11532308",
+     "complaint:11587264"
+    ],
+    "relevant": [
+     "complaint:11491396",
+     "complaint:11496045",
+     "complaint:11467677",
+     "recall:18V795000"
+    ]
+   },
+   {
+    "id": "a16",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 26.8,
+    "ranked": [
+     "complaint:11323047",
+     "complaint:11464735",
+     "complaint:11419506",
+     "complaint:11322951",
+     "complaint:11302290",
+     "complaint:11320909",
+     "complaint:11399573",
+     "complaint:11619320",
+     "complaint:11399032",
+     "complaint:11299154"
+    ],
+    "relevant": [
+     "complaint:11327256",
+     "complaint:11402938",
+     "complaint:11340438"
+    ]
+   },
+   {
+    "id": "a19",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 52.8,
+    "ranked": [
+     "complaint:11436384",
+     "complaint:11500325",
+     "complaint:11531932",
+     "complaint:11326584",
+     "complaint:11500402",
+     "complaint:11531182",
+     "complaint:11523245",
+     "complaint:11448838",
+     "complaint:11485508",
+     "complaint:11546683"
+    ],
+    "relevant": [
+     "complaint:11543174",
+     "complaint:11594746",
+     "complaint:11534948"
+    ]
+   },
+   {
+    "id": "a22",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 27.9,
+    "ranked": [
+     "complaint:11527755",
+     "complaint:11467175",
+     "complaint:11343521",
+     "complaint:11492000",
+     "complaint:11520079",
+     "complaint:11529820",
+     "complaint:11567947",
+     "complaint:11398062",
+     "complaint:11519209",
+     "complaint:11629305"
+    ],
+    "relevant": [
+     "complaint:11583037",
+     "complaint:11430055",
+     "complaint:11548965"
+    ]
+   },
+   {
+    "id": "a25",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 1.0,
+    "rr": 0.5,
+    "ms": 35.0,
+    "ranked": [
+     "complaint:11405425",
+     "complaint:11407267",
+     "complaint:11337088",
+     "complaint:11341453",
+     "complaint:11330006",
+     "complaint:11342569",
+     "complaint:11306492",
+     "complaint:11492242",
+     "complaint:11590921",
+     "complaint:11421554"
+    ],
+    "relevant": [
+     "complaint:11492242",
+     "complaint:11421554",
+     "complaint:11407267"
+    ]
+   },
+   {
+    "id": "a28",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 32.6,
+    "ranked": [
+     "complaint:11489593",
+     "complaint:11574767",
+     "complaint:11530553",
+     "complaint:11616707",
+     "complaint:11502397",
+     "complaint:11546102",
+     "complaint:11566314",
+     "complaint:11546154",
+     "complaint:11517590",
+     "complaint:11425260"
+    ],
+    "relevant": [
+     "complaint:11558906"
+    ]
+   },
+   {
+    "id": "a31",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 0.3333333333333333,
+    "ms": 34.1,
+    "ranked": [
+     "recall:23V858000",
+     "recall:21V215000",
+     "recall:20V314000",
+     "complaint:11420176",
+     "complaint:11624104",
+     "complaint:11629818",
+     "complaint:11604431",
+     "complaint:11580425",
+     "complaint:11624963",
+     "complaint:11628372"
+    ],
+    "relevant": [
+     "recall:20V314000"
+    ]
+   },
+   {
+    "id": "a34",
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "rr": 0.3333333333333333,
+    "ms": 59.6,
+    "ranked": [
+     "complaint:11596539",
+     "complaint:11481488",
+     "recall:23V675000",
+     "complaint:11482246",
+     "complaint:11606086",
+     "complaint:11613450",
+     "complaint:11481543",
+     "complaint:11558559",
+     "complaint:11606417",
+     "complaint:11473371"
+    ],
+    "relevant": [
+     "recall:23V675000",
+     "recall:25V166000"
+    ]
+   },
+   {
+    "id": "a37",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 25.8,
+    "ranked": [
+     "complaint:11508764",
+     "complaint:11424419",
+     "complaint:11475688",
+     "complaint:11440767",
+     "complaint:11489330",
+     "complaint:11420023",
+     "complaint:11420016",
+     "complaint:11418460",
+     "recall:22V941000",
+     "complaint:11419993"
+    ],
+    "relevant": [
+     "recall:20V630000",
+     "recall:21V127000"
+    ]
+   },
+   {
+    "id": "a40",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 60.9,
+    "ranked": [
+     "recall:20V286000",
+     "complaint:11600410",
+     "complaint:11602976",
+     "complaint:11605180",
+     "complaint:11627297",
+     "complaint:11616840",
+     "complaint:11616842",
+     "complaint:11559448",
+     "complaint:11602893",
+     "complaint:11581812"
+    ],
+    "relevant": [
+     "recall:20V286000"
+    ]
+   },
+   {
+    "id": "a43",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 74.4,
+    "ranked": [
+     "recall:19V865000",
+     "recall:19V569000",
+     "recall:23V092000",
+     "complaint:11562096",
+     "complaint:11428671",
+     "complaint:11538343",
+     "complaint:11598267",
+     "complaint:11625982",
+     "complaint:11605353",
+     "complaint:11616497"
+    ],
+    "relevant": [
+     "recall:19V865000"
+    ]
+   },
+   {
+    "id": "t03",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 82.6,
+    "ranked": [
+     "complaint:11438714",
+     "complaint:11473975",
+     "complaint:11481347",
+     "complaint:11616361",
+     "complaint:11620313",
+     "complaint:11616459",
+     "complaint:11511645",
+     "complaint:11319231",
+     "complaint:11306928",
+     "complaint:11326425"
+    ],
+    "relevant": [
+     "complaint:11445622",
+     "complaint:11597744",
+     "complaint:11532896"
+    ]
+   },
+   {
+    "id": "t06",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 28.0,
+    "ranked": [
+     "complaint:11602386",
+     "complaint:11500305",
+     "complaint:11612674",
+     "complaint:11455720",
+     "complaint:11553403",
+     "complaint:11515198",
+     "complaint:11594226",
+     "complaint:11507675",
+     "complaint:11511226",
+     "complaint:11518360"
+    ],
+    "relevant": [
+     "recall:23V035000"
+    ]
+   }
+  ]
+ },
+ {
+  "mode": "vector",
+  "variant": "bge_prefixed",
+  "questions": 17,
+  "recall@5": 0.4852941176470588,
+  "recall@10": 0.6225490196078431,
+  "mrr": 0.5901960784313726,
+  "median_ms": 64.7,
+  "per_question": [
+   {
+    "id": "a01",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.6666666666666666,
+    "rr": 0.5,
+    "ms": 64.9,
+    "ranked": [
+     "complaint:11618984",
+     "complaint:11593791",
+     "complaint:11633363",
+     "complaint:11572030",
+     "complaint:11504287",
+     "complaint:11558787",
+     "complaint:11575248",
+     "complaint:11571369",
+     "complaint:11504718",
+     "complaint:11549258"
+    ],
+    "relevant": [
+     "complaint:11563700",
+     "complaint:11593791",
+     "complaint:11558787"
+    ]
+   },
+   {
+    "id": "a04",
+    "recall@5": 0.6666666666666666,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 72.0,
+    "ranked": [
+     "complaint:11630225",
+     "complaint:11594366",
+     "complaint:11574181",
+     "complaint:11604454",
+     "complaint:11596181",
+     "complaint:11596308",
+     "complaint:11517754",
+     "complaint:11546671",
+     "complaint:11590774",
+     "complaint:11632443"
+    ],
+    "relevant": [
+     "complaint:11594366",
+     "complaint:11630225",
+     "complaint:11590774"
+    ]
+   },
+   {
+    "id": "a07",
+    "recall@5": 0.6666666666666666,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 82.4,
+    "ranked": [
+     "complaint:11611756",
+     "complaint:11629284",
+     "complaint:11583682",
+     "complaint:11613158",
+     "complaint:11590130",
+     "complaint:11549085",
+     "complaint:11619937",
+     "complaint:11611178",
+     "complaint:11493740",
+     "complaint:11587483"
+    ],
+    "relevant": [
+     "complaint:11549085",
+     "complaint:11611756",
+     "complaint:11613158"
+    ]
+   },
+   {
+    "id": "a10",
+    "recall@5": 0.6666666666666666,
+    "recall@10": 0.6666666666666666,
+    "rr": 1.0,
+    "ms": 40.7,
+    "ranked": [
+     "complaint:11603735",
+     "complaint:11477642",
+     "complaint:11594004",
+     "complaint:11601818",
+     "complaint:11613690",
+     "complaint:11551130",
+     "complaint:11551824",
+     "complaint:11633115",
+     "complaint:11537719",
+     "complaint:11461813"
+    ],
+    "relevant": [
+     "complaint:11603735",
+     "complaint:11510688",
+     "complaint:11477642"
+    ]
+   },
+   {
+    "id": "a13",
+    "recall@5": 0.75,
+    "recall@10": 0.75,
+    "rr": 1.0,
+    "ms": 46.9,
+    "ranked": [
+     "complaint:11491396",
+     "complaint:11467677",
+     "complaint:11448937",
+     "complaint:11432372",
+     "complaint:11496045",
+     "complaint:11548162",
+     "complaint:11467547",
+     "complaint:11429578",
+     "complaint:11426981",
+     "complaint:11503167"
+    ],
+    "relevant": [
+     "complaint:11491396",
+     "complaint:11496045",
+     "complaint:11467677",
+     "recall:18V795000"
+    ]
+   },
+   {
+    "id": "a16",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.3333333333333333,
+    "rr": 1.0,
+    "ms": 70.1,
+    "ranked": [
+     "complaint:11327256",
+     "complaint:11323047",
+     "complaint:11322951",
+     "complaint:11464735",
+     "complaint:11301832",
+     "complaint:11318403",
+     "complaint:11309467",
+     "complaint:11619320",
+     "complaint:11522819",
+     "complaint:11419506"
+    ],
+    "relevant": [
+     "complaint:11327256",
+     "complaint:11402938",
+     "complaint:11340438"
+    ]
+   },
+   {
+    "id": "a19",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.3333333333333333,
+    "rr": 1.0,
+    "ms": 40.9,
+    "ranked": [
+     "complaint:11543174",
+     "complaint:11436384",
+     "complaint:11517277",
+     "complaint:11454882",
+     "complaint:11326584",
+     "complaint:11425283",
+     "complaint:11565731",
+     "complaint:11523245",
+     "complaint:11462158",
+     "complaint:11500325"
+    ],
+    "relevant": [
+     "complaint:11543174",
+     "complaint:11594746",
+     "complaint:11534948"
+    ]
+   },
+   {
+    "id": "a22",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.3333333333333333,
+    "rr": 0.3333333333333333,
+    "ms": 76.4,
+    "ranked": [
+     "complaint:11492000",
+     "complaint:11366710",
+     "complaint:11430055",
+     "complaint:11343521",
+     "complaint:11355416",
+     "complaint:11362079",
+     "complaint:11363392",
+     "complaint:11527755",
+     "complaint:11364033",
+     "complaint:11529820"
+    ],
+    "relevant": [
+     "complaint:11583037",
+     "complaint:11430055",
+     "complaint:11548965"
+    ]
+   },
+   {
+    "id": "a25",
+    "recall@5": 0.6666666666666666,
+    "recall@10": 1.0,
+    "rr": 0.3333333333333333,
+    "ms": 29.9,
+    "ranked": [
+     "complaint:11342569",
+     "complaint:11405425",
+     "complaint:11407267",
+     "complaint:11330006",
+     "complaint:11421554",
+     "complaint:11337088",
+     "complaint:11341453",
+     "complaint:11590921",
+     "complaint:11405527",
+     "complaint:11492242"
+    ],
+    "relevant": [
+     "complaint:11492242",
+     "complaint:11421554",
+     "complaint:11407267"
+    ]
+   },
+   {
+    "id": "a28",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 0.2,
+    "ms": 28.8,
+    "ranked": [
+     "complaint:11574767",
+     "complaint:11489593",
+     "complaint:11566314",
+     "complaint:11616707",
+     "complaint:11558906",
+     "complaint:11546154",
+     "complaint:11594014",
+     "complaint:11502397",
+     "complaint:11517590",
+     "complaint:11617339"
+    ],
+    "relevant": [
+     "complaint:11558906"
+    ]
+   },
+   {
+    "id": "a31",
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "rr": 0.16666666666666666,
+    "ms": 32.7,
+    "ranked": [
+     "complaint:11618827",
+     "complaint:11577498",
+     "complaint:11613600",
+     "complaint:11613492",
+     "complaint:11620529",
+     "recall:20V314000",
+     "complaint:11617728",
+     "complaint:11600532",
+     "complaint:11615925",
+     "complaint:11420135"
+    ],
+    "relevant": [
+     "recall:20V314000"
+    ]
+   },
+   {
+    "id": "a34",
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "rr": 0.5,
+    "ms": 68.5,
+    "ranked": [
+     "complaint:11596539",
+     "recall:23V675000",
+     "complaint:11469460",
+     "complaint:11481488",
+     "complaint:11606086",
+     "complaint:11485351",
+     "complaint:11586955",
+     "complaint:11613450",
+     "recall:26V101000",
+     "complaint:11582046"
+    ],
+    "relevant": [
+     "recall:23V675000",
+     "recall:25V166000"
+    ]
+   },
+   {
+    "id": "a37",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 27.8,
+    "ranked": [
+     "complaint:11418578",
+     "complaint:11424419",
+     "complaint:11398037",
+     "complaint:11419993",
+     "complaint:11424366",
+     "complaint:11427736",
+     "complaint:11429391",
+     "complaint:11429272",
+     "complaint:11418500",
+     "complaint:11475688"
+    ],
+    "relevant": [
+     "recall:20V630000",
+     "recall:21V127000"
+    ]
+   },
+   {
+    "id": "a40",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 64.7,
+    "ranked": [
+     "recall:20V286000",
+     "complaint:11326341",
+     "complaint:11612737",
+     "complaint:11351775",
+     "complaint:11602976",
+     "complaint:11600410",
+     "complaint:11627297",
+     "complaint:11581812",
+     "complaint:11559448",
+     "complaint:11602893"
+    ],
+    "relevant": [
+     "recall:20V286000"
+    ]
+   },
+   {
+    "id": "a43",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 70.0,
+    "ranked": [
+     "recall:19V865000",
+     "recall:23V524000",
+     "recall:23V092000",
+     "recall:19V569000",
+     "complaint:11627206",
+     "complaint:11549409",
+     "recall:19V694000",
+     "complaint:11599241",
+     "complaint:11616476",
+     "complaint:11598267"
+    ],
+    "relevant": [
+     "recall:19V865000"
+    ]
+   },
+   {
+    "id": "t03",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 72.0,
+    "ranked": [
+     "complaint:11438714",
+     "complaint:11354453",
+     "complaint:11616361",
+     "complaint:11473975",
+     "complaint:11494799",
+     "complaint:11445017",
+     "complaint:11481631",
+     "complaint:11624948",
+     "complaint:11481347",
+     "complaint:11482544"
+    ],
+    "relevant": [
+     "complaint:11445622",
+     "complaint:11597744",
+     "complaint:11532896"
+    ]
+   },
+   {
+    "id": "t06",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 63.0,
+    "ranked": [
+     "complaint:11443569",
+     "complaint:11605939",
+     "complaint:11587559",
+     "complaint:11421609",
+     "complaint:11515198",
+     "complaint:11589238",
+     "complaint:11507675",
+     "complaint:11518360",
+     "complaint:11553627",
+     "complaint:11530672"
+    ],
+    "relevant": [
+     "recall:23V035000"
+    ]
+   }
+  ]
+ },
+ {
+  "mode": "vector",
+  "variant": "minilm_prefixed",
+  "questions": 17,
+  "recall@5": 0.41666666666666663,
+  "recall@10": 0.5784313725490197,
+  "mrr": 0.41092436974789914,
+  "median_ms": 49.3,
+  "per_question": [
+   {
+    "id": "a01",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.3333333333333333,
+    "rr": 0.3333333333333333,
+    "ms": 51.9,
+    "ranked": [
+     "complaint:11597281",
+     "complaint:11618984",
+     "complaint:11563700",
+     "complaint:11522281",
+     "complaint:11558959",
+     "complaint:11504287",
+     "complaint:11546731",
+     "complaint:11513724",
+     "complaint:11569441",
+     "complaint:11504617"
+    ],
+    "relevant": [
+     "complaint:11563700",
+     "complaint:11593791",
+     "complaint:11558787"
+    ]
+   },
+   {
+    "id": "a04",
+    "recall@5": 0.6666666666666666,
+    "recall@10": 0.6666666666666666,
+    "rr": 1.0,
+    "ms": 72.7,
+    "ranked": [
+     "complaint:11594366",
+     "complaint:11632443",
+     "complaint:11596308",
+     "complaint:11630225",
+     "complaint:11574181",
+     "complaint:11551614",
+     "complaint:11533730",
+     "complaint:11632632",
+     "complaint:11421408",
+     "complaint:11434514"
+    ],
+    "relevant": [
+     "complaint:11594366",
+     "complaint:11630225",
+     "complaint:11590774"
+    ]
+   },
+   {
+    "id": "a07",
+    "recall@5": 0.6666666666666666,
+    "recall@10": 0.6666666666666666,
+    "rr": 0.3333333333333333,
+    "ms": 75.3,
+    "ranked": [
+     "complaint:11629284",
+     "complaint:11604139",
+     "complaint:11611756",
+     "complaint:11600091",
+     "complaint:11613158",
+     "complaint:11583682",
+     "complaint:11566774",
+     "complaint:11611178",
+     "complaint:11622677",
+     "complaint:11611128"
+    ],
+    "relevant": [
+     "complaint:11549085",
+     "complaint:11611756",
+     "complaint:11613158"
+    ]
+   },
+   {
+    "id": "a10",
+    "recall@5": 0.6666666666666666,
+    "recall@10": 0.6666666666666666,
+    "rr": 0.3333333333333333,
+    "ms": 42.5,
+    "ranked": [
+     "complaint:11633115",
+     "complaint:11590404",
+     "complaint:11603735",
+     "complaint:11587978",
+     "complaint:11477642",
+     "complaint:11601818",
+     "complaint:11564494",
+     "complaint:11461813",
+     "complaint:11613690",
+     "complaint:11546291"
+    ],
+    "relevant": [
+     "complaint:11603735",
+     "complaint:11510688",
+     "complaint:11477642"
+    ]
+   },
+   {
+    "id": "a13",
+    "recall@5": 0.25,
+    "recall@10": 0.5,
+    "rr": 1.0,
+    "ms": 47.4,
+    "ranked": [
+     "complaint:11491396",
+     "complaint:11448937",
+     "complaint:11467544",
+     "complaint:11426981",
+     "complaint:11467547",
+     "complaint:11549120",
+     "complaint:11532346",
+     "complaint:11467677",
+     "complaint:11432372",
+     "complaint:11536756"
+    ],
+    "relevant": [
+     "complaint:11491396",
+     "complaint:11496045",
+     "complaint:11467677",
+     "recall:18V795000"
+    ]
+   },
+   {
+    "id": "a16",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.3333333333333333,
+    "rr": 1.0,
+    "ms": 69.1,
+    "ranked": [
+     "complaint:11327256",
+     "complaint:11319098",
+     "complaint:11318403",
+     "complaint:11361710",
+     "complaint:11419506",
+     "complaint:11322951",
+     "complaint:11306259",
+     "complaint:11301832",
+     "complaint:11399573",
+     "complaint:11399032"
+    ],
+    "relevant": [
+     "complaint:11327256",
+     "complaint:11402938",
+     "complaint:11340438"
+    ]
+   },
+   {
+    "id": "a19",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 45.9,
+    "ranked": [
+     "complaint:11500402",
+     "complaint:11539878",
+     "complaint:11540748",
+     "complaint:11435493",
+     "complaint:11317000",
+     "complaint:11448302",
+     "complaint:11435334",
+     "complaint:11296918",
+     "complaint:11462158",
+     "complaint:11427181"
+    ],
+    "relevant": [
+     "complaint:11543174",
+     "complaint:11594746",
+     "complaint:11534948"
+    ]
+   },
+   {
+    "id": "a22",
+    "recall@5": 0.0,
+    "recall@10": 0.6666666666666666,
+    "rr": 0.14285714285714285,
+    "ms": 77.4,
+    "ranked": [
+     "complaint:11364688",
+     "complaint:11343521",
+     "complaint:11337226",
+     "complaint:11349640",
+     "complaint:11527755",
+     "complaint:11492000",
+     "complaint:11430055",
+     "complaint:11465503",
+     "complaint:11366710",
+     "complaint:11548965"
+    ],
+    "relevant": [
+     "complaint:11583037",
+     "complaint:11430055",
+     "complaint:11548965"
+    ]
+   },
+   {
+    "id": "a25",
+    "recall@5": 0.6666666666666666,
+    "recall@10": 1.0,
+    "rr": 0.3333333333333333,
+    "ms": 33.0,
+    "ranked": [
+     "complaint:11405425",
+     "complaint:11342569",
+     "complaint:11492242",
+     "complaint:11407267",
+     "complaint:11330006",
+     "complaint:11421554",
+     "complaint:11341453",
+     "complaint:11297191",
+     "complaint:11337088",
+     "complaint:11459755"
+    ],
+    "relevant": [
+     "complaint:11492242",
+     "complaint:11421554",
+     "complaint:11407267"
+    ]
+   },
+   {
+    "id": "a28",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 0.5,
+    "ms": 28.6,
+    "ranked": [
+     "complaint:11566314",
+     "complaint:11558906",
+     "complaint:11502397",
+     "complaint:11425260",
+     "complaint:11571118",
+     "complaint:11448180",
+     "complaint:11523213",
+     "complaint:11546154",
+     "complaint:11400126",
+     "complaint:11474758"
+    ],
+    "relevant": [
+     "complaint:11558906"
+    ]
+   },
+   {
+    "id": "a31",
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "rr": 0.14285714285714285,
+    "ms": 31.4,
+    "ranked": [
+     "complaint:11618827",
+     "complaint:11487295",
+     "complaint:11594047",
+     "complaint:11577498",
+     "complaint:11394373",
+     "complaint:11337203",
+     "recall:20V314000",
+     "complaint:11620487",
+     "complaint:11623377",
+     "complaint:11566127"
+    ],
+    "relevant": [
+     "recall:20V314000"
+    ]
+   },
+   {
+    "id": "a34",
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "rr": 0.2,
+    "ms": 49.6,
+    "ranked": [
+     "complaint:11485351",
+     "complaint:11586955",
+     "recall:21V154000",
+     "complaint:11482246",
+     "recall:23V675000",
+     "complaint:11465015",
+     "complaint:11469460",
+     "complaint:11481488",
+     "complaint:11461908",
+     "complaint:11528813"
+    ],
+    "relevant": [
+     "recall:23V675000",
+     "recall:25V166000"
+    ]
+   },
+   {
+    "id": "a37",
+    "recall@5": 0.0,
+    "recall@10": 0.5,
+    "rr": 0.16666666666666666,
+    "ms": 22.8,
+    "ranked": [
+     "complaint:11418578",
+     "complaint:11365383",
+     "recall:22V941000",
+     "complaint:11420084",
+     "complaint:11420078",
+     "recall:20V630000",
+     "complaint:11385986",
+     "complaint:11414925",
+     "complaint:11451836",
+     "complaint:11427736"
+    ],
+    "relevant": [
+     "recall:20V630000",
+     "recall:21V127000"
+    ]
+   },
+   {
+    "id": "a40",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 0.5,
+    "ms": 49.3,
+    "ranked": [
+     "complaint:11612737",
+     "recall:20V286000",
+     "complaint:11326341",
+     "complaint:11351775",
+     "complaint:11590764",
+     "complaint:11629508",
+     "complaint:11407003",
+     "complaint:11615539",
+     "complaint:11582409",
+     "complaint:11595426"
+    ],
+    "relevant": [
+     "recall:20V286000"
+    ]
+   },
+   {
+    "id": "a43",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 71.7,
+    "ranked": [
+     "recall:19V865000",
+     "complaint:11629205",
+     "complaint:11631690",
+     "recall:23V092000",
+     "complaint:11588191",
+     "complaint:11623951",
+     "complaint:11616841",
+     "recall:19V569000",
+     "recall:22V380000",
+     "complaint:11631379"
+    ],
+    "relevant": [
+     "recall:19V865000"
+    ]
+   },
+   {
+    "id": "t03",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 69.0,
+    "ranked": [
+     "complaint:11481631",
+     "complaint:11620313",
+     "complaint:11481347",
+     "complaint:11388340",
+     "complaint:11440394",
+     "complaint:11426756",
+     "complaint:11438714",
+     "complaint:11511645",
+     "complaint:11582198",
+     "complaint:11610352"
+    ],
+    "relevant": [
+     "complaint:11445622",
+     "complaint:11597744",
+     "complaint:11532896"
+    ]
+   },
+   {
+    "id": "t06",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 23.3,
+    "ranked": [
+     "complaint:11568288",
+     "complaint:11622106",
+     "complaint:11562972",
+     "complaint:11563776",
+     "complaint:11569232",
+     "complaint:11576317",
+     "complaint:11568559",
+     "complaint:11600082",
+     "complaint:11553856",
+     "complaint:11545446"
+    ],
+    "relevant": [
+     "recall:23V035000"
+    ]
+   }
+  ]
+ },
+ {
+  "mode": "hybrid",
+  "variant": "bge_plain",
+  "questions": 17,
+  "recall@5": 0.3284313725490196,
+  "recall@10": 0.39705882352941174,
+  "mrr": 0.3254901960784314,
+  "median_ms": 59.3,
+  "per_question": [
+   {
+    "id": "a01",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 59.3,
+    "ranked": [
+     "complaint:11551117",
+     "complaint:11549258",
+     "complaint:11575248",
+     "complaint:11618984",
+     "complaint:11581828",
+     "complaint:11510538",
+     "complaint:11598039",
+     "complaint:11568312",
+     "complaint:11480483",
+     "complaint:11594528"
+    ],
+    "relevant": [
+     "complaint:11563700",
+     "complaint:11593791",
+     "complaint:11558787"
+    ]
+   },
+   {
+    "id": "a04",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 87.5,
+    "ranked": [
+     "complaint:11619007",
+     "complaint:11360592",
+     "complaint:11553567",
+     "complaint:11584464",
+     "complaint:11493422",
+     "complaint:11617062",
+     "complaint:11578498",
+     "complaint:11528142",
+     "complaint:11622623",
+     "complaint:11582037"
+    ],
+    "relevant": [
+     "complaint:11594366",
+     "complaint:11630225",
+     "complaint:11590774"
+    ]
+   },
+   {
+    "id": "a07",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 81.7,
+    "ranked": [
+     "complaint:11611178",
+     "complaint:11583682",
+     "complaint:11602896",
+     "complaint:11551003",
+     "complaint:11619937",
+     "complaint:11550865",
+     "complaint:11538968",
+     "complaint:11590130",
+     "complaint:11522005",
+     "complaint:11603713"
+    ],
+    "relevant": [
+     "complaint:11549085",
+     "complaint:11611756",
+     "complaint:11613158"
+    ]
+   },
+   {
+    "id": "a10",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 46.5,
+    "ranked": [
+     "complaint:11614722",
+     "complaint:11579335",
+     "complaint:11596914",
+     "complaint:11610449",
+     "complaint:11620386",
+     "complaint:11539738",
+     "complaint:11633115",
+     "complaint:11613690",
+     "complaint:11508709",
+     "complaint:11545059"
+    ],
+    "relevant": [
+     "complaint:11603735",
+     "complaint:11510688",
+     "complaint:11477642"
+    ]
+   },
+   {
+    "id": "a13",
+    "recall@5": 0.25,
+    "recall@10": 0.25,
+    "rr": 1.0,
+    "ms": 53.1,
+    "ranked": [
+     "recall:18V795000",
+     "complaint:11569093",
+     "complaint:11479280",
+     "complaint:11448937",
+     "complaint:11426981",
+     "complaint:11568287",
+     "complaint:11534444",
+     "complaint:11489151",
+     "complaint:11595714",
+     "complaint:11461344"
+    ],
+    "relevant": [
+     "complaint:11491396",
+     "complaint:11496045",
+     "complaint:11467677",
+     "recall:18V795000"
+    ]
+   },
+   {
+    "id": "a16",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 70.9,
+    "ranked": [
+     "complaint:11323047",
+     "complaint:11320909",
+     "complaint:11572503",
+     "complaint:11413815",
+     "complaint:11361710",
+     "complaint:11464735",
+     "complaint:11419506",
+     "complaint:11322951",
+     "complaint:11302290",
+     "complaint:11497618"
+    ],
+    "relevant": [
+     "complaint:11327256",
+     "complaint:11402938",
+     "complaint:11340438"
+    ]
+   },
+   {
+    "id": "a19",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 49.9,
+    "ranked": [
+     "complaint:11531182",
+     "complaint:11326584",
+     "complaint:11531932",
+     "complaint:11500325",
+     "complaint:11500402",
+     "complaint:11613448",
+     "complaint:11527597",
+     "complaint:11326531",
+     "complaint:11436384",
+     "complaint:11523245"
+    ],
+    "relevant": [
+     "complaint:11543174",
+     "complaint:11594746",
+     "complaint:11534948"
+    ]
+   },
+   {
+    "id": "a22",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 81.7,
+    "ranked": [
+     "complaint:11476185",
+     "complaint:11527755",
+     "complaint:11428876",
+     "complaint:11467175",
+     "complaint:11343521",
+     "complaint:11624506",
+     "complaint:11492000",
+     "complaint:11520079",
+     "complaint:11529820",
+     "complaint:11567947"
+    ],
+    "relevant": [
+     "complaint:11583037",
+     "complaint:11430055",
+     "complaint:11548965"
+    ]
+   },
+   {
+    "id": "a25",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 1.0,
+    "rr": 0.5,
+    "ms": 33.5,
+    "ranked": [
+     "complaint:11405425",
+     "complaint:11407267",
+     "complaint:11337088",
+     "complaint:11341453",
+     "complaint:11330006",
+     "complaint:11342569",
+     "complaint:11306492",
+     "complaint:11492242",
+     "complaint:11590921",
+     "complaint:11421554"
+    ],
+    "relevant": [
+     "complaint:11492242",
+     "complaint:11421554",
+     "complaint:11407267"
+    ]
+   },
+   {
+    "id": "a28",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 31.0,
+    "ranked": [
+     "complaint:11574767",
+     "complaint:11546154",
+     "complaint:11566314",
+     "complaint:11502397",
+     "complaint:11614592",
+     "complaint:11544171",
+     "complaint:11571139",
+     "complaint:11489593",
+     "complaint:11530553",
+     "complaint:11616707"
+    ],
+    "relevant": [
+     "complaint:11558906"
+    ]
+   },
+   {
+    "id": "a31",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 39.6,
+    "ranked": [
+     "recall:20V314000",
+     "recall:23V858000",
+     "recall:21V215000",
+     "complaint:11420135",
+     "complaint:11420176",
+     "complaint:11613492",
+     "complaint:11613600",
+     "complaint:11623377",
+     "complaint:11620529",
+     "complaint:11618827"
+    ],
+    "relevant": [
+     "recall:20V314000"
+    ]
+   },
+   {
+    "id": "a34",
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "rr": 0.3333333333333333,
+    "ms": 60.5,
+    "ranked": [
+     "complaint:11481488",
+     "complaint:11596539",
+     "recall:23V675000",
+     "complaint:11481543",
+     "complaint:11606086",
+     "recall:25V166000",
+     "complaint:11558559",
+     "complaint:11469460",
+     "complaint:11499008",
+     "complaint:11586955"
+    ],
+    "relevant": [
+     "recall:23V675000",
+     "recall:25V166000"
+    ]
+   },
+   {
+    "id": "a37",
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "rr": 0.2,
+    "ms": 29.8,
+    "ranked": [
+     "complaint:11440767",
+     "complaint:11508764",
+     "complaint:11424419",
+     "complaint:11420078",
+     "recall:20V630000",
+     "complaint:11433804",
+     "recall:22V941000",
+     "complaint:11475688",
+     "complaint:11489330",
+     "complaint:11458393"
+    ],
+    "relevant": [
+     "recall:20V630000",
+     "recall:21V127000"
+    ]
+   },
+   {
+    "id": "a40",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 62.1,
+    "ranked": [
+     "recall:20V286000",
+     "complaint:11326341",
+     "complaint:11600410",
+     "complaint:11602976",
+     "complaint:11612737",
+     "complaint:11605180",
+     "complaint:11627297",
+     "complaint:11616840",
+     "complaint:11616842",
+     "complaint:11559448"
+    ],
+    "relevant": [
+     "recall:20V286000"
+    ]
+   },
+   {
+    "id": "a43",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 68.9,
+    "ranked": [
+     "recall:19V865000",
+     "recall:19V569000",
+     "recall:23V092000",
+     "complaint:11562096",
+     "complaint:11428671",
+     "complaint:11538343",
+     "complaint:11598267",
+     "complaint:11625982",
+     "complaint:11605353",
+     "complaint:11616497"
+    ],
+    "relevant": [
+     "recall:19V865000"
+    ]
+   },
+   {
+    "id": "t03",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 71.5,
+    "ranked": [
+     "complaint:11544586",
+     "complaint:11438714",
+     "complaint:11473975",
+     "complaint:11481347",
+     "complaint:11616361",
+     "complaint:11620313",
+     "complaint:11616459",
+     "complaint:11511645",
+     "complaint:11319231",
+     "complaint:11306928"
+    ],
+    "relevant": [
+     "complaint:11445622",
+     "complaint:11597744",
+     "complaint:11532896"
+    ]
+   },
+   {
+    "id": "t06",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 0.5,
+    "ms": 30.3,
+    "ranked": [
+     "complaint:11602386",
+     "recall:23V035000",
+     "complaint:11500305",
+     "complaint:11612674",
+     "complaint:11455720",
+     "complaint:11553403",
+     "complaint:11515198",
+     "complaint:11594226",
+     "complaint:11507675",
+     "complaint:11511226"
+    ],
+    "relevant": [
+     "recall:23V035000"
+    ]
+   }
+  ]
+ },
+ {
+  "mode": "hybrid",
+  "variant": "bge_prefixed",
+  "questions": 17,
+  "recall@5": 0.446078431372549,
+  "recall@10": 0.5539215686274509,
+  "mrr": 0.42703081232492995,
+  "median_ms": 55.8,
+  "per_question": [
+   {
+    "id": "a01",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.6666666666666666,
+    "rr": 0.5,
+    "ms": 62.1,
+    "ranked": [
+     "complaint:11618984",
+     "complaint:11593791",
+     "complaint:11633363",
+     "complaint:11572030",
+     "complaint:11504287",
+     "complaint:11558787",
+     "complaint:11575248",
+     "complaint:11571369",
+     "complaint:11504718",
+     "complaint:11549258"
+    ],
+    "relevant": [
+     "complaint:11563700",
+     "complaint:11593791",
+     "complaint:11558787"
+    ]
+   },
+   {
+    "id": "a04",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 77.6,
+    "ranked": [
+     "complaint:11582544",
+     "complaint:11576986",
+     "complaint:11619007",
+     "complaint:11553567",
+     "complaint:11596181",
+     "complaint:11360592",
+     "complaint:11546671",
+     "complaint:11613699",
+     "complaint:11603993",
+     "complaint:11613986"
+    ],
+    "relevant": [
+     "complaint:11594366",
+     "complaint:11630225",
+     "complaint:11590774"
+    ]
+   },
+   {
+    "id": "a07",
+    "recall@5": 0.6666666666666666,
+    "recall@10": 1.0,
+    "rr": 0.5,
+    "ms": 81.5,
+    "ranked": [
+     "complaint:11611178",
+     "complaint:11611756",
+     "complaint:11629284",
+     "complaint:11583682",
+     "complaint:11613158",
+     "complaint:11590130",
+     "complaint:11549085",
+     "complaint:11619937",
+     "complaint:11493740",
+     "complaint:11587483"
+    ],
+    "relevant": [
+     "complaint:11549085",
+     "complaint:11611756",
+     "complaint:11613158"
+    ]
+   },
+   {
+    "id": "a10",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 44.6,
+    "ranked": [
+     "complaint:11594004",
+     "complaint:11633115",
+     "complaint:11548111",
+     "complaint:11614722",
+     "complaint:11539738",
+     "complaint:11596914",
+     "complaint:11579335",
+     "complaint:11621035",
+     "complaint:11613647",
+     "complaint:11587518"
+    ],
+    "relevant": [
+     "complaint:11603735",
+     "complaint:11510688",
+     "complaint:11477642"
+    ]
+   },
+   {
+    "id": "a13",
+    "recall@5": 0.25,
+    "recall@10": 0.75,
+    "rr": 0.5,
+    "ms": 59.1,
+    "ranked": [
+     "complaint:11448937",
+     "recall:18V795000",
+     "complaint:11426981",
+     "complaint:11569093",
+     "complaint:11568287",
+     "complaint:11479280",
+     "complaint:11491396",
+     "complaint:11467677",
+     "complaint:11489151",
+     "complaint:11432372"
+    ],
+    "relevant": [
+     "complaint:11491396",
+     "complaint:11496045",
+     "complaint:11467677",
+     "recall:18V795000"
+    ]
+   },
+   {
+    "id": "a16",
+    "recall@5": 0.0,
+    "recall@10": 0.3333333333333333,
+    "rr": 0.14285714285714285,
+    "ms": 72.5,
+    "ranked": [
+     "complaint:11323047",
+     "complaint:11361710",
+     "complaint:11320909",
+     "complaint:11572503",
+     "complaint:11413815",
+     "complaint:11318160",
+     "complaint:11327256",
+     "complaint:11322951",
+     "complaint:11464735",
+     "complaint:11301832"
+    ],
+    "relevant": [
+     "complaint:11327256",
+     "complaint:11402938",
+     "complaint:11340438"
+    ]
+   },
+   {
+    "id": "a19",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.3333333333333333,
+    "rr": 1.0,
+    "ms": 46.1,
+    "ranked": [
+     "complaint:11543174",
+     "complaint:11326584",
+     "complaint:11500325",
+     "complaint:11436384",
+     "complaint:11500402",
+     "complaint:11517277",
+     "complaint:11523245",
+     "complaint:11613448",
+     "complaint:11405229",
+     "complaint:11475399"
+    ],
+    "relevant": [
+     "complaint:11543174",
+     "complaint:11594746",
+     "complaint:11534948"
+    ]
+   },
+   {
+    "id": "a22",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.3333333333333333,
+    "rr": 0.2,
+    "ms": 84.8,
+    "ranked": [
+     "complaint:11476185",
+     "complaint:11492000",
+     "complaint:11366710",
+     "complaint:11428876",
+     "complaint:11430055",
+     "complaint:11624506",
+     "complaint:11343521",
+     "complaint:11355416",
+     "complaint:11362079",
+     "complaint:11363392"
+    ],
+    "relevant": [
+     "complaint:11583037",
+     "complaint:11430055",
+     "complaint:11548965"
+    ]
+   },
+   {
+    "id": "a25",
+    "recall@5": 0.6666666666666666,
+    "recall@10": 1.0,
+    "rr": 0.3333333333333333,
+    "ms": 35.0,
+    "ranked": [
+     "complaint:11342569",
+     "complaint:11405425",
+     "complaint:11407267",
+     "complaint:11330006",
+     "complaint:11421554",
+     "complaint:11337088",
+     "complaint:11341453",
+     "complaint:11590921",
+     "complaint:11405527",
+     "complaint:11492242"
+    ],
+    "relevant": [
+     "complaint:11492242",
+     "complaint:11421554",
+     "complaint:11407267"
+    ]
+   },
+   {
+    "id": "a28",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 30.5,
+    "ranked": [
+     "complaint:11574767",
+     "complaint:11566314",
+     "complaint:11546154",
+     "complaint:11502397",
+     "complaint:11614592",
+     "complaint:11544171",
+     "complaint:11571139",
+     "complaint:11517018",
+     "complaint:11556695",
+     "complaint:11489593"
+    ],
+    "relevant": [
+     "complaint:11558906"
+    ]
+   },
+   {
+    "id": "a31",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 34.3,
+    "ranked": [
+     "recall:20V314000",
+     "complaint:11577498",
+     "complaint:11420135",
+     "complaint:11613600",
+     "complaint:11620529",
+     "complaint:11618827",
+     "complaint:11613492",
+     "complaint:11633133",
+     "complaint:11623377",
+     "recall:21V215000"
+    ],
+    "relevant": [
+     "recall:20V314000"
+    ]
+   },
+   {
+    "id": "a34",
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "rr": 0.3333333333333333,
+    "ms": 55.8,
+    "ranked": [
+     "complaint:11596539",
+     "complaint:11481488",
+     "recall:23V675000",
+     "complaint:11469460",
+     "complaint:11619064",
+     "complaint:11582046",
+     "complaint:11586955",
+     "complaint:11606086",
+     "complaint:11528777",
+     "complaint:11481543"
+    ],
+    "relevant": [
+     "recall:23V675000",
+     "recall:25V166000"
+    ]
+   },
+   {
+    "id": "a37",
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "rr": 0.25,
+    "ms": 29.0,
+    "ranked": [
+     "complaint:11440767",
+     "complaint:11424419",
+     "complaint:11420078",
+     "recall:20V630000",
+     "complaint:11427736",
+     "recall:20V748000",
+     "complaint:11419993",
+     "complaint:11429391",
+     "complaint:11458393",
+     "complaint:11508764"
+    ],
+    "relevant": [
+     "recall:20V630000",
+     "recall:21V127000"
+    ]
+   },
+   {
+    "id": "a40",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 55.7,
+    "ranked": [
+     "recall:20V286000",
+     "complaint:11326341",
+     "complaint:11612737",
+     "complaint:11351775",
+     "complaint:11602976",
+     "complaint:11600410",
+     "complaint:11627297",
+     "complaint:11581812",
+     "complaint:11559448",
+     "complaint:11602893"
+    ],
+    "relevant": [
+     "recall:20V286000"
+    ]
+   },
+   {
+    "id": "a43",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 70.0,
+    "ranked": [
+     "recall:19V865000",
+     "recall:23V524000",
+     "recall:23V092000",
+     "recall:19V569000",
+     "complaint:11627206",
+     "complaint:11549409",
+     "recall:19V694000",
+     "complaint:11599241",
+     "complaint:11616476",
+     "complaint:11598267"
+    ],
+    "relevant": [
+     "recall:19V865000"
+    ]
+   },
+   {
+    "id": "t03",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 76.3,
+    "ranked": [
+     "complaint:11438714",
+     "complaint:11544586",
+     "complaint:11354453",
+     "complaint:11616361",
+     "complaint:11473975",
+     "complaint:11494799",
+     "complaint:11445017",
+     "complaint:11481631",
+     "complaint:11624948",
+     "complaint:11481347"
+    ],
+    "relevant": [
+     "complaint:11445622",
+     "complaint:11597744",
+     "complaint:11532896"
+    ]
+   },
+   {
+    "id": "t06",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 0.5,
+    "ms": 48.8,
+    "ranked": [
+     "complaint:11443569",
+     "recall:23V035000",
+     "complaint:11605939",
+     "complaint:11587559",
+     "complaint:11421609",
+     "complaint:11515198",
+     "complaint:11589238",
+     "complaint:11507675",
+     "complaint:11518360",
+     "complaint:11553627"
+    ],
+    "relevant": [
+     "recall:23V035000"
+    ]
+   }
+  ]
+ },
+ {
+  "mode": "hybrid",
+  "variant": "minilm_prefixed",
+  "questions": 17,
+  "recall@5": 0.4411764705882353,
+  "recall@10": 0.607843137254902,
+  "mrr": 0.44133986928104574,
+  "median_ms": 51.1,
+  "per_question": [
+   {
+    "id": "a01",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.3333333333333333,
+    "rr": 0.3333333333333333,
+    "ms": 70.7,
+    "ranked": [
+     "complaint:11597281",
+     "complaint:11618984",
+     "complaint:11563700",
+     "complaint:11522281",
+     "complaint:11558959",
+     "complaint:11504287",
+     "complaint:11546731",
+     "complaint:11513724",
+     "complaint:11569441",
+     "complaint:11504617"
+    ],
+    "relevant": [
+     "complaint:11563700",
+     "complaint:11593791",
+     "complaint:11558787"
+    ]
+   },
+   {
+    "id": "a04",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 81.5,
+    "ranked": [
+     "complaint:11565569",
+     "complaint:11619007",
+     "complaint:11603993",
+     "complaint:11546148",
+     "complaint:11608120",
+     "complaint:11412874",
+     "complaint:11610952",
+     "complaint:11622623",
+     "complaint:11596181",
+     "complaint:11546671"
+    ],
+    "relevant": [
+     "complaint:11594366",
+     "complaint:11630225",
+     "complaint:11590774"
+    ]
+   },
+   {
+    "id": "a07",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.6666666666666666,
+    "rr": 0.25,
+    "ms": 75.6,
+    "ranked": [
+     "complaint:11611178",
+     "complaint:11629284",
+     "complaint:11604139",
+     "complaint:11611756",
+     "complaint:11600091",
+     "complaint:11613158",
+     "complaint:11583682",
+     "complaint:11566774",
+     "complaint:11622677",
+     "complaint:11611128"
+    ],
+    "relevant": [
+     "complaint:11549085",
+     "complaint:11611756",
+     "complaint:11613158"
+    ]
+   },
+   {
+    "id": "a10",
+    "recall@5": 0.0,
+    "recall@10": 0.3333333333333333,
+    "rr": 0.1111111111111111,
+    "ms": 46.0,
+    "ranked": [
+     "complaint:11633115",
+     "complaint:11594004",
+     "complaint:11548111",
+     "complaint:11621979",
+     "complaint:11579335",
+     "complaint:11590404",
+     "complaint:11614722",
+     "complaint:11545059",
+     "complaint:11603735",
+     "complaint:11553505"
+    ],
+    "relevant": [
+     "complaint:11603735",
+     "complaint:11510688",
+     "complaint:11477642"
+    ]
+   },
+   {
+    "id": "a13",
+    "recall@5": 0.0,
+    "recall@10": 0.5,
+    "rr": 0.16666666666666666,
+    "ms": 49.7,
+    "ranked": [
+     "complaint:11448937",
+     "complaint:11426981",
+     "complaint:11569093",
+     "complaint:11489151",
+     "complaint:11568287",
+     "complaint:11491396",
+     "recall:18V795000",
+     "complaint:11467544",
+     "complaint:11479280",
+     "complaint:11467547"
+    ],
+    "relevant": [
+     "complaint:11491396",
+     "complaint:11496045",
+     "complaint:11467677",
+     "recall:18V795000"
+    ]
+   },
+   {
+    "id": "a16",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.3333333333333333,
+    "rr": 0.3333333333333333,
+    "ms": 68.2,
+    "ranked": [
+     "complaint:11361710",
+     "complaint:11323047",
+     "complaint:11327256",
+     "complaint:11319098",
+     "complaint:11572503",
+     "complaint:11318403",
+     "complaint:11320909",
+     "complaint:11419506",
+     "complaint:11497618",
+     "complaint:11322951"
+    ],
+    "relevant": [
+     "complaint:11327256",
+     "complaint:11402938",
+     "complaint:11340438"
+    ]
+   },
+   {
+    "id": "a19",
+    "recall@5": 0.3333333333333333,
+    "recall@10": 0.3333333333333333,
+    "rr": 0.25,
+    "ms": 43.6,
+    "ranked": [
+     "complaint:11539878",
+     "complaint:11500402",
+     "complaint:11613448",
+     "complaint:11543174",
+     "complaint:11435493",
+     "complaint:11500325",
+     "complaint:11568377",
+     "complaint:11531932",
+     "complaint:11537457",
+     "complaint:11517277"
+    ],
+    "relevant": [
+     "complaint:11543174",
+     "complaint:11594746",
+     "complaint:11534948"
+    ]
+   },
+   {
+    "id": "a22",
+    "recall@5": 0.0,
+    "recall@10": 0.3333333333333333,
+    "rr": 0.1,
+    "ms": 79.4,
+    "ranked": [
+     "complaint:11364688",
+     "complaint:11476185",
+     "complaint:11343521",
+     "complaint:11428876",
+     "complaint:11337226",
+     "complaint:11624506",
+     "complaint:11349640",
+     "complaint:11527755",
+     "complaint:11492000",
+     "complaint:11430055"
+    ],
+    "relevant": [
+     "complaint:11583037",
+     "complaint:11430055",
+     "complaint:11548965"
+    ]
+   },
+   {
+    "id": "a25",
+    "recall@5": 0.6666666666666666,
+    "recall@10": 1.0,
+    "rr": 0.3333333333333333,
+    "ms": 29.2,
+    "ranked": [
+     "complaint:11405425",
+     "complaint:11342569",
+     "complaint:11492242",
+     "complaint:11407267",
+     "complaint:11330006",
+     "complaint:11421554",
+     "complaint:11341453",
+     "complaint:11297191",
+     "complaint:11337088",
+     "complaint:11459755"
+    ],
+    "relevant": [
+     "complaint:11492242",
+     "complaint:11421554",
+     "complaint:11407267"
+    ]
+   },
+   {
+    "id": "a28",
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "rr": 0.125,
+    "ms": 30.5,
+    "ranked": [
+     "complaint:11566314",
+     "complaint:11546154",
+     "complaint:11502397",
+     "complaint:11614592",
+     "complaint:11574767",
+     "complaint:11517018",
+     "complaint:11544171",
+     "complaint:11558906",
+     "complaint:11425260",
+     "complaint:11571118"
+    ],
+    "relevant": [
+     "complaint:11558906"
+    ]
+   },
+   {
+    "id": "a31",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 34.3,
+    "ranked": [
+     "recall:20V314000",
+     "complaint:11487295",
+     "complaint:11577498",
+     "complaint:11566127",
+     "recall:21V215000",
+     "complaint:11618827",
+     "complaint:11420135",
+     "complaint:11594047",
+     "complaint:11337203",
+     "complaint:11623377"
+    ],
+    "relevant": [
+     "recall:20V314000"
+    ]
+   },
+   {
+    "id": "a34",
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "rr": 1.0,
+    "ms": 62.4,
+    "ranked": [
+     "recall:23V675000",
+     "complaint:11481488",
+     "complaint:11586955",
+     "complaint:11596539",
+     "complaint:11619064",
+     "complaint:11469460",
+     "complaint:11528777",
+     "complaint:11606086",
+     "complaint:11582046",
+     "complaint:11610872"
+    ],
+    "relevant": [
+     "recall:23V675000",
+     "recall:25V166000"
+    ]
+   },
+   {
+    "id": "a37",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 25.7,
+    "ranked": [
+     "recall:20V630000",
+     "complaint:11420078",
+     "complaint:11385986",
+     "complaint:11420084",
+     "recall:21V127000",
+     "recall:22V941000",
+     "complaint:11418256",
+     "complaint:11458393",
+     "complaint:11424419",
+     "complaint:11508764"
+    ],
+    "relevant": [
+     "recall:20V630000",
+     "recall:21V127000"
+    ]
+   },
+   {
+    "id": "a40",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 51.1,
+    "ranked": [
+     "recall:20V286000",
+     "complaint:11612737",
+     "complaint:11326341",
+     "complaint:11351775",
+     "complaint:11590764",
+     "complaint:11629508",
+     "complaint:11407003",
+     "complaint:11615539",
+     "complaint:11582409",
+     "complaint:11595426"
+    ],
+    "relevant": [
+     "recall:20V286000"
+    ]
+   },
+   {
+    "id": "a43",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 1.0,
+    "ms": 67.0,
+    "ranked": [
+     "recall:19V865000",
+     "complaint:11629205",
+     "complaint:11631690",
+     "recall:23V092000",
+     "complaint:11588191",
+     "complaint:11623951",
+     "complaint:11616841",
+     "recall:19V569000",
+     "recall:22V380000",
+     "complaint:11631379"
+    ],
+    "relevant": [
+     "recall:19V865000"
+    ]
+   },
+   {
+    "id": "t03",
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "rr": 0.0,
+    "ms": 73.8,
+    "ranked": [
+     "complaint:11481631",
+     "complaint:11544586",
+     "complaint:11620313",
+     "complaint:11481347",
+     "complaint:11388340",
+     "complaint:11440394",
+     "complaint:11426756",
+     "complaint:11438714",
+     "complaint:11511645",
+     "complaint:11582198"
+    ],
+    "relevant": [
+     "complaint:11445622",
+     "complaint:11597744",
+     "complaint:11532896"
+    ]
+   },
+   {
+    "id": "t06",
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "rr": 0.5,
+    "ms": 28.4,
+    "ranked": [
+     "complaint:11568288",
+     "recall:23V035000",
+     "complaint:11622106",
+     "complaint:11562972",
+     "complaint:11563776",
+     "complaint:11569232",
+     "complaint:11576317",
+     "complaint:11568559",
+     "complaint:11600082",
+     "complaint:11553856"
+    ],
+    "relevant": [
+     "recall:23V035000"
+    ]
+   }
+  ]
+ }
+]

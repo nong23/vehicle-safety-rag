@@ -12,6 +12,7 @@ from evals.run_full import (
     load_records,
     run,
     score,
+    selective_score,
     summary,
     to_record,
 )
@@ -140,7 +141,7 @@ def saved(should_abstain: bool, similarity: float, verdicts: list[bool]) -> dict
     return {
         "should_abstain": should_abstain,
         "open_abstain_reason": None,
-        "hits": [{"document_id": "complaint:1", "score": 0.03, "similarity": similarity}],
+        "hits": [{"document_id": "complaint:1", "rank": 1, "similarity": similarity}],
         "draft_claims": [
             {"text": f"Owners report {n}.", "document_ids": ["complaint:1"]}
             for n in range(len(verdicts))
@@ -165,3 +166,26 @@ def test_a_hit_without_similarity_does_not_pass_gate_1() -> None:
     record = saved(False, 0.9, [True])
     record["hits"][0]["similarity"] = None  # found by keyword search only
     assert apply_gates(record, 0.0, 0.5) == ("abstained", "weak_retrieval")
+
+
+def test_selective_score_joins_your_answer_labels() -> None:
+    records = [
+        saved(False, 0.70, [True]) | {"id": "a1"},
+        saved(False, 0.60, [True]) | {"id": "a2"},
+        saved(True, 0.80, [True]) | {"id": "u1"},  # should be refused: needs no label
+        saved(False, 0.90, [False]) | {"id": "a3"},  # nothing supported: never shown, no label
+    ]
+    labels = [
+        {"kind": "answer", "id": "a1", "correct": True},
+        {"kind": "answer", "id": "a2", "correct": False},
+        {"kind": "claim", "id": "a1", "claim": 0, "supported": True},  # not an answer label
+    ]
+
+    strict = selective_score(records, labels, min_similarity=0.65, min_supported_ratio=0.5)
+    # a1 shown and right; a2 refused (0.60 < 0.65); u1 shown, so wrong; a3 refused.
+    assert (strict.answered, strict.correct_answers) == (2, 1)
+    assert strict.refusal_rate == pytest.approx(2 / 4)
+
+    loose = selective_score(records, labels, min_similarity=0.0, min_supported_ratio=0.5)
+    # Now a2's wrong answer is shown too: 1 right of 3 shown.
+    assert loose.accuracy == pytest.approx(1 / 3)

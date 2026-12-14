@@ -76,7 +76,7 @@ def embed_missing(conn: psycopg.Connection, variant: str, limit: int = 512) -> i
         WHERE NOT EXISTS (
             SELECT 1 FROM embeddings e WHERE e.document_id = d.id AND e.variant = %s
         )
-        ORDER BY d.id
+        ORDER BY length(d.body), d.id  -- similar lengths together: less padding per batch
         LIMIT %s
         """,
         (variant, limit),

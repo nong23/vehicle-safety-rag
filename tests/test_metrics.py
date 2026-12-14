@@ -7,10 +7,12 @@ import pytest
 from evals.metrics import (
     AbstentionMetrics,
     Agreement,
+    SelectiveAccuracy,
     abstention_metrics,
     agreement,
     recall_at_k,
     reciprocal_rank,
+    selective_accuracy,
 )
 
 # --- recall@k: what share of the relevant documents appear in the top k results ---------
@@ -167,3 +169,54 @@ def test_order_matters_in_the_table() -> None:
     # Who said yes is part of the result: "only_first" is not the same as "only_second".
     result = agreement([YES_NO, YES_NO, NO_YES])
     assert (result.only_first, result.only_second) == (2, 1)
+
+
+# --- selective accuracy: what is shown, and is it right? (Nathan writes selective_accuracy)
+
+
+def outcome(should_abstain: bool, status: str, correct: bool | None) -> dict[str, Any]:
+    return {"should_abstain": should_abstain, "status": status, "correct": correct}
+
+
+def test_selective_accuracy_scores_what_is_shown() -> None:
+    outcomes = [
+        outcome(False, "answered", True),  # right answer shown
+        outcome(False, "answered", False),  # wrong answer shown
+        outcome(False, "abstained", True),  # good answer, but refused: not shown
+        outcome(True, "abstained", None),  # correctly refused
+        outcome(True, "answered", None),  # should have refused: a wrong answer shown
+    ]
+    result = selective_accuracy(outcomes)
+    assert (result.total, result.answered, result.correct_answers) == (5, 3, 1)
+    assert result.refusal_rate == pytest.approx(2 / 5)  # 2 of 5 abstained
+    assert result.accuracy == pytest.approx(1 / 3)  # 1 right of the 3 shown
+    # Right decisions: the two answered should-answer questions (even the wrong answer: the
+    # decision to answer was right) and the correct refusal. 3 of 5.
+    assert result.decision_accuracy == pytest.approx(3 / 5)
+
+
+def test_answering_a_question_to_refuse_is_wrong_whatever_its_label() -> None:
+    result = selective_accuracy([outcome(True, "answered", True)])
+    assert (result.answered, result.correct_answers, result.accuracy) == (1, 0, 0.0)
+
+
+def test_accuracy_is_none_when_nothing_is_shown() -> None:
+    result = selective_accuracy(
+        [outcome(False, "abstained", True), outcome(True, "abstained", None)]
+    )
+    assert result.accuracy is None  # 0/0: nothing shown, so nothing to be right or wrong
+    assert result.refusal_rate == 1.0
+
+
+def test_no_outcomes_gives_zero_counts_and_no_ratios() -> None:
+    assert selective_accuracy([]) == SelectiveAccuracy(0, 0, 0, None, None, None)
+
+
+def test_a_shown_answer_without_a_label_is_an_error() -> None:
+    with pytest.raises(ValueError):
+        selective_accuracy([outcome(False, "answered", None)])
+
+
+def test_selective_accuracy_rejects_an_unknown_status() -> None:
+    with pytest.raises(ValueError):
+        selective_accuracy([outcome(False, "refused", True)])

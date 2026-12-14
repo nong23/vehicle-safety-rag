@@ -26,7 +26,12 @@ from typing import Any
 import psycopg
 
 from evals.check_golden import GOLDEN, load
-from evals.metrics import AbstentionMetrics, abstention_metrics
+from evals.metrics import (
+    AbstentionMetrics,
+    SelectiveAccuracy,
+    abstention_metrics,
+    selective_accuracy,
+)
 from vsrag.answer import Claim
 from vsrag.config import settings
 from vsrag.db import get_conn
@@ -34,7 +39,7 @@ from vsrag.gates import claim_gate, retrieval_gate
 from vsrag.llm import LLM, LLMUnavailableError, OllamaLLM
 from vsrag.pipeline import DEFAULT_CONFIG, AskResult, PipelineConfig, ask
 from vsrag.scope import known_models
-from vsrag.search import FusedHit, SearchFilters
+from vsrag.search import SearchFilters, SearchHit
 
 RESULTS = Path(__file__).parent / "results"
 
@@ -67,7 +72,7 @@ def to_record(row: dict[str, Any], result: AskResult) -> dict[str, Any]:
         "open_status": result.status,
         "open_abstain_reason": result.abstain_reason,
         "hits": [
-            {"document_id": h.document_id, "score": h.score, "similarity": h.similarity}
+            {"document_id": h.document_id, "rank": h.rank, "similarity": h.similarity}
             for h in trace.hits
         ],
         "draft_claims": [
@@ -87,7 +92,7 @@ def apply_gates(
     """
     if record["open_abstain_reason"] == "out_of_scope":
         return "abstained", "out_of_scope"  # the scope check doesn't depend on thresholds
-    hits = [FusedHit(**hit) for hit in record["hits"]]
+    hits = [SearchHit(**hit) for hit in record["hits"]]
     if not retrieval_gate(hits, min_similarity).passed:
         return "abstained", "weak_retrieval"
     claims = tuple(Claim(c["text"], tuple(c["document_ids"])) for c in record["draft_claims"])
@@ -110,6 +115,27 @@ def score(
         for r in records
     ]
     return abstention_metrics(outcomes)
+
+
+def selective_score(
+    records: list[dict[str, Any]],
+    labels: list[dict[str, Any]],
+    min_similarity: float,
+    min_supported_ratio: float,
+) -> SelectiveAccuracy:
+    """Refusal rate and accuracy of shown answers at these thresholds, using your answer
+    labels (from evals/label.py). The shown answer doesn't change with the thresholds, so
+    one label per question serves every threshold pair."""
+    correct = {lab["id"]: lab["correct"] for lab in labels if lab["kind"] == "answer"}
+    outcomes = [
+        {
+            "should_abstain": r["should_abstain"],
+            "status": apply_gates(r, min_similarity, min_supported_ratio)[0],
+            "correct": correct.get(r["id"]),
+        }
+        for r in records
+    ]
+    return selective_accuracy(outcomes)
 
 
 def load_records(path: Path) -> list[dict[str, Any]]:
