@@ -41,6 +41,16 @@ def test_pipeline_stops_before_llm_when_scope_fails(docs: psycopg.Connection) ->
     assert llm.calls == []
 
 
+def test_pipeline_uses_vector_search(docs: psycopg.Connection) -> None:
+    # Task 11, Experiment 1: vector search alone beat hybrid on dev (MRR 0.59 vs. 0.43), so
+    # the app uses it. Vector hits are ranked and every one has a similarity.
+    result = ask(docs, QUESTION, SearchFilters(), scripted([STALL_CLAIM]))
+    hits = result.trace.hits
+    assert hits[0].document_id == STALL
+    assert [h.rank for h in hits] == list(range(1, len(hits) + 1))
+    assert all(h.similarity is not None for h in hits)
+
+
 def test_pipeline_stops_before_llm_when_retrieval_is_weak(docs: psycopg.Connection) -> None:
     llm = scripted([STALL_CLAIM])
 

@@ -16,11 +16,12 @@ import psycopg
 
 from vsrag.answer import Claim, generate_answer
 from vsrag.documents import Document, fetch_documents
+from vsrag.embed import embed_query
 from vsrag.gates import claim_gate, retrieval_gate
 from vsrag.judge import judge_claim
 from vsrag.llm import LLM
 from vsrag.scope import check_scope, known_models
-from vsrag.search import FusedHit, SearchFilters, hybrid_search
+from vsrag.search import SearchFilters, SearchHit, vector_search
 
 AbstainReason = Literal["out_of_scope", "weak_retrieval", "no_evidence", "unsupported_claims"]
 
@@ -29,8 +30,11 @@ AbstainReason = Literal["out_of_scope", "weak_retrieval", "no_evidence", "unsupp
 class PipelineConfig:
     variant: str = "bge_prefixed"
     k: int = 5  # documents sent to the LLM
-    # Placeholders until Task 11 picks them from the accuracy-vs-refusal curve.
-    min_similarity: float = 0.65
+    # Picked on the dev split (Task 11, accuracy-vs-refusal grid). 0.82 is the middle of the
+    # best band, 0.81-0.83: it refuses the one unsafe dev answer (top similarity 0.803) and keeps
+    # every good one (lowest 0.834). The ratio had no effect on dev (every answer's claims were
+    # all supported or none), so it stays at "most claims must check out".
+    min_similarity: float = 0.82
     min_supported_ratio: float = 0.5
 
 
@@ -42,7 +46,7 @@ class Trace:
     """What happened at each step: shown on the page, and used by the evals."""
 
     filters: SearchFilters | None = None
-    hits: list[FusedHit] = field(default_factory=list)
+    hits: list[SearchHit] = field(default_factory=list)
     top_similarity: float | None = None
     draft_claims: tuple[Claim, ...] = ()
     verdicts: list[bool] = field(default_factory=list)
@@ -83,7 +87,11 @@ def ask(
         return abstain("out_of_scope", scope.reason)
 
     with _timed(trace, "search"):
-        trace.hits = hybrid_search(conn, question, config.variant, scope.filters, config.k)
+        # Vector search alone: it beat hybrid on dev (Task 11, Experiment 1, MRR 0.59 vs. 0.43).
+        # Known gap: an exact recall ID like "18V777" has no meaning to embed, so only keyword
+        # search finds it.
+        query_vector = embed_query(question, config.variant)
+        trace.hits = vector_search(conn, query_vector, config.variant, scope.filters, config.k)
     gate_1 = retrieval_gate(trace.hits, config.min_similarity)
     trace.top_similarity = gate_1.top_similarity
     if not gate_1.passed:

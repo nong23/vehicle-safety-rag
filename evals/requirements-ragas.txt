@@ -3,9 +3,15 @@
 #
 # One-time setup, from the vehicle-safety-rag folder:
 #   .venv\Scripts\python -m venv .venv-ragas
-#   .venv-ragas\Scripts\python -m pip install -e . -r evals/requirements-ragas.txt
+#   .venv\Scripts\python -m pip freeze --exclude-editable > .venv-ragas\constraints.txt
+#   .venv-ragas\Scripts\python -m pip install -e . -r evals/requirements-ragas.txt -c .venv-ragas\constraints.txt
+# The constraints keep every package the project also uses at the project's exact version.
 # Then:
 #   .venv-ragas\Scripts\python -m evals.ragas_check NAME
+#
+# Note (2026-12-09): with Windows Smart App Control On, newer compiled builds are blocked
+# (psycopg-binary 3.3.9, mmh3), and so is pyarrow, which Ragas needs: this environment
+# doesn't run on a machine with Smart App Control On.
 
 ragas==0.4.4
 # Windows Smart App Control blocked pandas 3.1.2's compiled files on every import

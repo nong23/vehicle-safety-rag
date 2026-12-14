@@ -1,0 +1,79 @@
+{"kind": "claim", "id": "a33", "claim": 1, "supported": false}
+{"kind": "claim", "id": "a38", "claim": 0, "supported": false}
+{"kind": "claim", "id": "t09", "claim": 0, "supported": false}
+{"kind": "claim", "id": "a35", "claim": 3, "supported": false}
+{"kind": "claim", "id": "a12", "claim": 3, "supported": false}
+{"kind": "claim", "id": "t08", "claim": 3, "supported": false}
+{"kind": "claim", "id": "a35", "claim": 1, "supported": false}
+{"kind": "claim", "id": "u12", "claim": 0, "supported": false}
+{"kind": "answer", "id": "a02", "correct": true}
+{"kind": "answer", "id": "a03", "correct": true}
+{"kind": "answer", "id": "a05", "correct": true}
+{"kind": "answer", "id": "a06", "correct": true}
+{"kind": "answer", "id": "a08", "correct": true}
+{"kind": "answer", "id": "a09", "correct": true}
+{"kind": "answer", "id": "a11", "correct": true}
+{"kind": "answer", "id": "a12", "correct": true}
+{"kind": "answer", "id": "a14", "correct": true}
+{"kind": "answer", "id": "a15", "correct": true}
+{"kind": "answer", "id": "a17", "correct": false}
+{"kind": "answer", "id": "a18", "correct": true}
+{"kind": "answer", "id": "a20", "correct": true}
+{"kind": "answer", "id": "a21", "correct": true}
+{"kind": "answer", "id": "a23", "correct": true}
+{"kind": "answer", "id": "a24", "correct": true}
+{"kind": "answer", "id": "a26", "correct": true}
+{"kind": "answer", "id": "a27", "correct": true}
+{"kind": "answer", "id": "a29", "correct": true}
+{"kind": "answer", "id": "a30", "correct": true}
+{"kind": "answer", "id": "a35", "correct": false}
+{"kind": "answer", "id": "a36", "correct": true}
+{"kind": "answer", "id": "a39", "correct": true}
+{"kind": "answer", "id": "a42", "correct": false}
+{"kind": "answer", "id": "a44", "correct": true}
+{"kind": "answer", "id": "a45", "correct": true}
+{"kind": "answer", "id": "t08", "correct": true}
+{"kind": "answer", "id": "a32", "correct": true}
+{"kind": "answer", "id": "a41", "correct": true}
+{"kind": "claim", "id": "t08", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a35", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a39", "claim": 1, "supported": true}
+{"kind": "claim", "id": "a12", "claim": 2, "supported": true}
+{"kind": "claim", "id": "a39", "claim": 4, "supported": true}
+{"kind": "claim", "id": "a39", "claim": 3, "supported": true}
+{"kind": "claim", "id": "a45", "claim": 1, "supported": true}
+{"kind": "claim", "id": "a08", "claim": 0, "supported": true}
+{"kind": "claim", "id": "t08", "claim": 1, "supported": true}
+{"kind": "claim", "id": "a21", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a12", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a06", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a36", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a03", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a30", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a41", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a12", "claim": 1, "supported": true}
+{"kind": "claim", "id": "a39", "claim": 2, "supported": true}
+{"kind": "claim", "id": "a02", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a32", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a17", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a02", "claim": 1, "supported": true}
+{"kind": "claim", "id": "a35", "claim": 4, "supported": true}
+{"kind": "claim", "id": "a42", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a09", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a44", "claim": 0, "supported": true}
+{"kind": "claim", "id": "t08", "claim": 2, "supported": true}
+{"kind": "claim", "id": "a14", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a35", "claim": 2, "supported": true}
+{"kind": "claim", "id": "a24", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a27", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a26", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a20", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a05", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a15", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a23", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a18", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a29", "claim": 0, "supported": true}
+{"kind": "claim", "id": "t04", "claim": 0, "supported": true}
+{"kind": "claim", "id": "a12", "claim": 4, "supported": true}
+{"kind": "claim", "id": "a03", "claim": 1, "supported": true}
+{"kind": "claim", "id": "a11", "claim": 0, "supported": true}
