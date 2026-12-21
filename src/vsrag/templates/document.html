@@ -1,0 +1,8 @@
+{# One source document, for the citation viewer. Jinja escapes every {{ value }}, so the
+   document's text can't inject HTML: never add |safe here. #}
+<article class="document">
+  <p><span class="tag {{ doc.source }}">{{ labels[doc.source] }}</span>
+    <span class="muted">{{ doc.id }}</span></p>
+  <h2>{{ doc.title }}</h2>
+  <p class="body">{{ doc.body }}</p>
+</article>

@@ -1,6 +1,6 @@
 """Answer one question end to end.
 
-    scope check -> hybrid search -> Gate 1 -> answer (LLM) -> judge (LLM) -> Gate 2
+    scope check -> vector search -> Gate 1 -> answer (LLM) -> judge (LLM) -> Gate 2
 
 Each step can stop early with an abstention. The cheap checks run first, so a question we
 can't answer never costs an LLM call.
