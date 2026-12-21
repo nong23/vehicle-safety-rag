@@ -8,10 +8,13 @@
   <ol class="claims">
     {% for claim in result.claims %}
       <li>{{ claim.text }}
-        {%- for doc_id in claim.document_ids %}<a class="cite" href="#source-{{ numbers[doc_id] }}">[{{ numbers[doc_id] }}]</a>{% endfor %}
+        {%- for doc_id in claim.document_ids %}<a class="cite" href="#source-{{ numbers[doc_id] }}" hx-get="/documents/{{ doc_id }}" hx-target="#viewer">[{{ numbers[doc_id] }}]</a>{% endfor %}
       </li>
     {% endfor %}
   </ol>
+
+  {# Clicking a citation loads its document here (GET /documents/{id}). #}
+  <div id="viewer" aria-live="polite"></div>
 
   <h2 class="muted">Sources</h2>
   <ol class="sources">
@@ -31,13 +34,8 @@
   <details class="trace muted">
     <summary>How this was answered</summary>
     <ul>
-      {% if result.trace.filters %}<li>Filters: {{ result.trace.filters }}</li>{% endif %}
-      {% if result.trace.top_similarity is not none %}
-        <li>Best match similarity: {{ "%.2f"|format(result.trace.top_similarity) }}</li>
-      {% endif %}
-      {% if result.trace.verdicts %}
-        <li>Claims supported by the judge: {{ result.trace.verdicts|select|list|length }} of {{ result.trace.verdicts|length }}</li>
-      {% endif %}
+      {% if filters %}<li>Filters: {{ filters }}</li>{% endif %}
+      {% for line in gates %}<li>{{ line }}</li>{% endfor %}
       {% for step, seconds in result.trace.seconds.items() %}
         <li>{{ step }}: {{ "%.1f"|format(seconds) }} s</li>
       {% endfor %}

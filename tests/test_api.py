@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -5,7 +7,8 @@ from vsrag import api
 from vsrag.answer import Claim
 from vsrag.documents import Document
 from vsrag.llm import LLMUnavailableError
-from vsrag.pipeline import AbstainReason, AskResult, Trace
+from vsrag.pipeline import DEFAULT_CONFIG, AbstainReason, AskResult, PipelineConfig, Trace
+from vsrag.search import SearchFilters
 
 COMPLAINT = Document("complaint:1", "complaint", "Owner complaint", "ENGINE STALLED.")
 RECALL = Document("recall:20V314000", "recall", "Recall 20V314000 by Honda", "Fuel pump.")
@@ -40,9 +43,20 @@ class FakeAsk:
         return self.result
 
 
-def client(result: AskResult | Exception = ANSWERED) -> tuple[TestClient, FakeAsk]:
+def client(
+    result: AskResult | Exception = ANSWERED,
+    documents: tuple[Document, ...] = (COMPLAINT, RECALL),
+    config: PipelineConfig = DEFAULT_CONFIG,
+) -> tuple[TestClient, FakeAsk]:
     fake = FakeAsk(result)
-    return TestClient(api.create_app(fake)), fake
+    by_id = {doc.id: doc for doc in documents}
+    app = api.create_app(fake, get_document=by_id.get, config=config)
+    return TestClient(app), fake
+
+
+def visible_text(html: str) -> str:
+    """The page as a reader sees it: tags removed, whitespace collapsed."""
+    return " ".join(re.sub(r"<[^>]+>", " ", html).split())
 
 
 def test_home_page_has_a_question_form() -> None:
@@ -137,6 +151,117 @@ def test_abstention_says_not_enough_evidence(reason: AbstainReason) -> None:
     page = client(abstained(reason))[0].post("/ask", data={"question": "Do Accords stall?"}).text
 
     assert "Not enough evidence" in page
+
+
+# Thresholds that differ from the defaults, so the panel must show the configured ones.
+STRICT = PipelineConfig(min_similarity=0.70, min_supported_ratio=0.75)
+
+
+def test_evidence_panel_shows_each_gate_against_its_threshold() -> None:
+    result = AskResult(
+        "answered",
+        ANSWERED.claims,
+        ANSWERED.documents,
+        None,
+        None,
+        Trace(top_similarity=0.864, verdicts=[True, True, False, True]),
+    )
+
+    page = visible_text(client(result, config=STRICT)[0].post("/ask", data={"question": "q"}).text)
+
+    assert "Retrieval gate: best match 0.86, needs at least 0.70 → passed" in page
+    assert "Claim gate: 3 of 4 claims supported, needs at least 75% → passed" in page
+
+
+@pytest.mark.parametrize(
+    ("reason", "trace", "refusing_gate", "gate_that_never_ran"),
+    [
+        (
+            "weak_retrieval",
+            Trace(top_similarity=0.643),
+            "Retrieval gate: best match 0.64, needs at least 0.70 → failed",
+            "Claim gate",  # the LLM never ran, so there were no claims to check
+        ),
+        (
+            "unsupported_claims",
+            Trace(top_similarity=0.91, verdicts=[True, False, False]),
+            "Claim gate: 1 of 3 claims supported, needs at least 75% → failed",
+            None,
+        ),
+    ],
+)
+def test_evidence_panel_shows_the_gate_that_refused(
+    reason: AbstainReason, trace: Trace, refusing_gate: str, gate_that_never_ran: str | None
+) -> None:
+    result = AskResult("abstained", (), [], reason, None, trace)
+
+    page = visible_text(client(result, config=STRICT)[0].post("/ask", data={"question": "q"}).text)
+
+    assert refusing_gate in page
+    if gate_that_never_ran:
+        assert gate_that_never_ran not in page
+
+
+@pytest.mark.parametrize(
+    ("filters", "shown"),
+    [
+        (
+            SearchFilters(make="HYUNDAI", model="IONIQ 5", year=2023),
+            "Filters: HYUNDAI IONIQ 5 2023",
+        ),
+        (SearchFilters(make="KIA", source="recall"), "Filters: KIA recalls only"),
+        (SearchFilters(), None),  # nothing narrowed the search: no line
+    ],
+)
+def test_evidence_panel_shows_filters_in_plain_words(
+    filters: SearchFilters, shown: str | None
+) -> None:
+    result = AskResult("abstained", (), [], "weak_retrieval", None, Trace(filters=filters))
+
+    page = visible_text(client(result)[0].post("/ask", data={"question": "q"}).text)
+
+    assert "SearchFilters(" not in page
+    if shown:
+        assert shown in page
+    else:
+        assert "Filters:" not in page
+
+
+# --- Citation viewer: GET /documents/{doc_id} (Nathan's endpoint) ---
+
+
+def test_citation_endpoint_returns_source_text() -> None:
+    response = client()[0].get("/documents/recall:20V314000")
+
+    assert response.status_code == 200
+    page = visible_text(response.text)
+    assert "Official recall" in page
+    assert "Recall 20V314000 by Honda" in page
+    assert "Fuel pump." in page
+
+
+def test_citation_link_loads_its_document_into_the_viewer() -> None:
+    page = client()[0].post("/ask", data={"question": "Do Accords stall?"}).text
+
+    assert 'hx-get="/documents/recall:20V314000"' in page
+    assert 'hx-target="#viewer"' in page
+    assert 'id="viewer"' in page
+
+
+def test_unknown_document_returns_404_naming_the_id() -> None:
+    response = client()[0].get("/documents/complaint:999")
+
+    assert response.status_code == 404
+    assert "complaint:999" in response.text  # a page that says what's missing, not a bare 404
+
+
+def test_document_view_escapes_html() -> None:
+    sneaky = Document("complaint:1", "complaint", "Owner complaint", "<script>alert(1)</script>")
+
+    page = client(documents=(sneaky,))[0].get("/documents/complaint:1").text
+
+    assert "<script>alert(1)</script>" not in page
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in page
 
 
 @pytest.mark.parametrize(
