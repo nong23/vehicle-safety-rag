@@ -76,6 +76,9 @@ The first `docker compose up` downloads NHTSA's files (~90 MB), loads them and e
 document, which takes about 25 minutes. Later starts take seconds. `/health` reports whether
 the database and Ollama are reachable.
 
+The document counts above are from the snapshot the evals ran on. A fresh install pulls NHTSA's
+current files, so its counts drift slightly (49,233 documents on 2026-12-22).
+
 ## Develop
 
 ```
