@@ -1,3 +1,21 @@
+# One command: docker compose up
+#   db     Postgres with pgvector
+#   setup  first run only: downloads and loads NHTSA's data, embeds it (~25 min), then exits;
+#          later runs see the data is there and finish in seconds
+#   app    the web page at http://127.0.0.1:8000, once setup has finished
+# The language model runs in Ollama on the host (ollama pull qwen3:8b), not in Docker.
+
+x-vsrag: &vsrag
+  build: .
+  image: vehicle-safety-rag
+  environment:
+    DATABASE_URL: postgresql://vsrag:vsrag@db:5432/vsrag?connect_timeout=10
+    OLLAMA_URL: http://host.docker.internal:11434
+  extra_hosts:
+    - "host.docker.internal:host-gateway"  # Docker Desktop has it already; Linux needs this
+  volumes:
+    - appdata:/app/data  # NHTSA downloads and the embedding model, kept between runs
+
 services:
   db:
     image: pgvector/pgvector:0.8.7-pg17-trixie
@@ -18,5 +36,21 @@ services:
       timeout: 3s
       retries: 10
 
+  setup:
+    <<: *vsrag
+    command: ["python", "-m", "vsrag.setup"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    <<: *vsrag
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
 volumes:
   pgdata:
+  appdata:
