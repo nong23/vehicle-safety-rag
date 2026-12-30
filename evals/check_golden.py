@@ -1,4 +1,4 @@
-"""Check evals/golden.jsonl, the hand-written test set, for mistakes.
+"""Check evals/golden.jsonl, the hand-checked test set, for mistakes.
 
     python -m evals.check_golden             all checks, including the final counts
     python -m evals.check_golden --partial   while you're still writing: skips the counts
