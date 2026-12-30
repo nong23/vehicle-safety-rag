@@ -83,6 +83,27 @@ the database and Ollama are reachable.
 The document counts above are from the snapshot the evals ran on. A fresh install pulls NHTSA's
 current files, so its counts drift slightly (49,233 documents on 2026-12-22).
 
+## Use it from an AI client (MCP)
+
+An [MCP](https://modelcontextprotocol.io) server exposes the project as two tools: `ask` (the
+same cited answers and refusals as the page) and `search_complaints` (the closest owner
+complaints, filtered by make, model or year). With the database loaded and Ollama running,
+install it in a virtual environment (`pip install -e ".[mcp]"`) and add it to your client's
+config, using the full path to that environment's Python:
+
+```json
+{
+  "mcpServers": {
+    "vehicle-safety": {
+      "command": "/path/to/vehicle-safety-rag/.venv/bin/python",
+      "args": ["-m", "vsrag.mcp_server"]
+    }
+  }
+}
+```
+
+On Windows the path ends in `.venv\\Scripts\\python.exe`.
+
 ## Develop
 
 ```
