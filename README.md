@@ -40,7 +40,7 @@ flowchart LR
 
 ## Results
 
-Measured on 75 hand-written questions: 25 used for every design decision, then 50 held out
+Measured on 75 hand-checked questions: 25 used for every design decision, then 50 held out
 and run once at the end. Full method, tables and limits: [evals/REPORT.md](evals/REPORT.md).
 
 | Test set (50 questions, run once) | Result |
@@ -117,6 +117,30 @@ ruff check . && mypy
 
 CI runs the same checks on every pull request. To reproduce the evaluation, see the
 commands at the end of [evals/REPORT.md](evals/REPORT.md).
+
+## How this was built
+
+I built this with an AI coding assistant, and split the work so that I wrote the core search,
+refusal and scoring logic.
+
+- **I wrote:** keyword search, the rank fusion behind hybrid search, both refusal gates, and the
+  abstention, accuracy and judge-agreement metrics, with hints and code review from the assistant.
+  I also graded the answers, labeled the 50 claims used to check the judge, chose the thresholds,
+  and wrote the analysis in the evaluation report.
+- **We wrote together:** vector search. I got stuck on my version, and the assistant helped me
+  correct it.
+- **The assistant wrote:** data loading, embedding, the prompts and judge call, the web page, the
+  evaluation scripts, Docker and CI setup, the recall ID lookup and the MCP server, along with
+  most of the tests.
+- **The test questions** were drafted by the assistant. I checked all 75 against the source records.
+
+AI output was checked, not trusted:
+
+- Tests were written before the code, and CI runs them with linting and type checks on every
+  pull request.
+- The report's results tables are computed by a script from saved results.
+- Measurements overruled the plan: hybrid search was the original design, and it was dropped when
+  vector search scored higher.
 
 ## Limits
 
