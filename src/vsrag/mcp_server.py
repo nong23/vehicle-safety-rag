@@ -6,7 +6,9 @@ The client starts this program and talks to it over stdin/stdout. It's a thin la
 tools call the same search and pipeline as the web page, so `ask` abstains the same way.
 """
 
+import os
 from dataclasses import asdict
+from pathlib import Path
 from typing import Annotated, Any
 
 from mcp.server import MCPServer
@@ -75,4 +77,7 @@ def search_complaints(
 
 
 if __name__ == "__main__":
+    # A client starts this from its own folder, but the embedding model is looked up relative to
+    # the project folder (data/models). Relies on the editable install the README asks for.
+    os.chdir(Path(__file__).parents[2])
     server.run()
