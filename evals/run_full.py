@@ -199,6 +199,7 @@ def main() -> int:
     parser.add_argument("name", help="results go to evals/results/NAME.jsonl")
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--limit", type=int, help="only the first N questions of the split")
+    parser.add_argument("--ids", nargs="+", help="only these questions of the split")
     args = parser.parse_args()
 
     rows, errors = load(GOLDEN)
@@ -206,6 +207,8 @@ def main() -> int:
         print("\n".join(errors))
         return 1
     questions = [r for r in rows if r["split"] == args.split][: args.limit]
+    if args.ids:
+        questions = [q for q in questions if q["id"] in args.ids]
     path = RESULTS / f"{args.name}.jsonl"
 
     try:

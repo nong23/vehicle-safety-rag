@@ -3,6 +3,7 @@
 Both return hits best-first. Task 5 merges the two lists with RRF.
 """
 
+import re
 from dataclasses import dataclass
 from typing import Literal
 
@@ -30,7 +31,21 @@ class SearchFilters:
 class SearchHit:
     document_id: str
     rank: int  # 1 = best match
-    similarity: float | None  # cosine similarity for vector hits; None for keyword hits
+    similarity: float | None  # cosine for vector hits; 1.0 for a recall ID; None for keyword
+
+
+# NHTSA recall number: 2-digit year, V (vehicle), 3 digits, then "000" that people often drop.
+# \b on both sides: the ID can't be part of a longer number or word.
+RECALL_ID = re.compile(r"\b(\d{2})V-?(\d{3})(?:000)?\b", re.IGNORECASE)
+
+
+def recall_ids(question: str) -> list[str]:
+    """Document IDs of the recalls `question` names, in order, without repeats.
+
+    "What is 23V-035 about?" -> ["recall:23V035000"]
+    """
+    found = [f"recall:{year}V{number}000" for year, number in RECALL_ID.findall(question)]
+    return list(dict.fromkeys(found))  # drops repeats, keeps the order
 
 
 # private helper filter function

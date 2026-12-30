@@ -1,7 +1,8 @@
 """Answer one question end to end.
 
-    scope check -> vector search -> Gate 1 -> answer (LLM) -> judge (LLM) -> Gate 2
+    scope check -> search -> Gate 1 -> answer (LLM) -> judge (LLM) -> Gate 2
 
+Search is by meaning (vectors), unless the question names a recall ID: then it's a direct lookup.
 Each step can stop early with an abstention. The cheap checks run first, so a question we
 can't answer never costs an LLM call.
 """
@@ -21,7 +22,7 @@ from vsrag.gates import claim_gate, retrieval_gate
 from vsrag.judge import judge_claim
 from vsrag.llm import LLM
 from vsrag.scope import check_scope, known_models
-from vsrag.search import SearchFilters, SearchHit, vector_search
+from vsrag.search import SearchFilters, SearchHit, recall_ids, vector_search
 
 AbstainReason = Literal["out_of_scope", "weak_retrieval", "no_evidence", "unsupported_claims"]
 
@@ -87,11 +88,16 @@ def ask(
         return abstain("out_of_scope", scope.reason)
 
     with _timed(trace, "search"):
-        # Vector search alone: it beat hybrid on dev (Task 11, Experiment 1, MRR 0.59 vs. 0.43).
-        # Known gap: an exact recall ID like "18V777" has no meaning to embed, so only keyword
-        # search finds it.
-        query_vector = embed_query(question, config.variant)
-        trace.hits = vector_search(conn, query_vector, config.variant, scope.filters, config.k)
+        if ids := recall_ids(question):
+            # An ID has no meaning to embed, so look it up directly. A match is exact (1.0) and
+            # passes Gate 1; an unknown ID gives no hits and fails it, so we never answer about
+            # a different recall.
+            found = fetch_documents(conn, ids)[: config.k]
+            trace.hits = [SearchHit(doc.id, rank, 1.0) for rank, doc in enumerate(found, start=1)]
+        else:
+            # Vector search alone: it beat hybrid on dev (Task 11, Experiment 1, MRR 0.59 vs. 0.43).
+            query_vector = embed_query(question, config.variant)
+            trace.hits = vector_search(conn, query_vector, config.variant, scope.filters, config.k)
     gate_1 = retrieval_gate(trace.hits, config.min_similarity)
     trace.top_similarity = gate_1.top_similarity
     if not gate_1.passed:

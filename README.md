@@ -29,6 +29,10 @@ flowchart LR
   is close enough in meaning, the model never runs. Gate 2 runs after a second pass of the
   model checks every claim against the documents it cites; unsupported claims are dropped,
   and the answer is refused if most of them fail.
+- **Recall IDs are looked up directly.** Embeddings capture meaning, and an ID like 23V035 has
+  none, so the evaluation refused questions that named one. They now skip vector search; an ID
+  that isn't in the data is still refused. Added after the evaluation, so the results below
+  don't include it.
 - **Complaints are labeled unverified.** An owner complaint is one person's report, so a claim
   from one must say who reported it ("owners report…"). Recalls are official.
 - **The page shows its work.** "How this was answered" lists each gate's number against its
@@ -98,8 +102,6 @@ commands at the end of [evals/REPORT.md](evals/REPORT.md).
 - **Correct isn't always useful.** Many answers restate the question as a claim. They're
   accurate, but thin; the 3 wrong test answers all missed recall details the question asked
   for.
-- **Exact recall IDs aren't matched.** Embeddings capture meaning, and an ID like 23V035 has
-  none, so a question naming a recall is refused even when the recall is in the data.
 - **Small test set, one grader.** One answer moves test accuracy by about 3.4 points, so only
   large differences are claimed.
 - **The threshold was tuned on 25 questions**, in a band only 0.03 wide.
