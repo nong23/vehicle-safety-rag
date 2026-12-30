@@ -3,7 +3,7 @@ from typing import Any
 import psycopg
 
 from tests.fake_llm import FakeLLM
-from tests.sample_docs import BRAKES, STALL
+from tests.sample_docs import BRAKES, RECALL, STALL
 from vsrag.judge import JUDGE_PROMPT
 from vsrag.pipeline import PipelineConfig, ask
 from vsrag.search import SearchFilters
@@ -13,6 +13,7 @@ STALL_CLAIM = {
     "text": "Owners report the engine stalling at highway speed.",
     "document_ids": [STALL],
 }
+RECALL_CLAIM = {"text": "The front seat belt may not latch.", "document_ids": [RECALL]}
 BRAKE_CLAIM = {"text": "Owners report the brakes failing.", "document_ids": [BRAKES]}
 
 
@@ -103,3 +104,34 @@ def test_unsupported_claim_is_dropped_from_an_answer(docs: psycopg.Connection) -
     assert result.status == "answered"
     assert [claim.text for claim in result.claims] == [STALL_CLAIM["text"]]
     assert [doc.id for doc in result.documents] == [STALL]
+
+
+def test_recall_id_answers_from_that_recall_alone(docs: psycopg.Connection) -> None:
+    llm = scripted([RECALL_CLAIM])
+
+    result = ask(docs, "What is recall 18V-777 about?", SearchFilters(), llm)
+
+    assert result.status == "answered"
+    assert [hit.document_id for hit in result.trace.hits] == [RECALL]
+    assert [doc.id for doc in result.documents] == [RECALL]
+
+
+def test_recall_id_answer_still_goes_through_the_judge(docs: psycopg.Connection) -> None:
+    llm = scripted([RECALL_CLAIM], supported=set())
+
+    result = ask(docs, "What is recall 18V777 about?", SearchFilters(), llm)
+
+    assert result.abstain_reason == "unsupported_claims"
+
+
+def test_unknown_recall_id_abstains_instead_of_using_similar_documents(
+    docs: psycopg.Connection,
+) -> None:
+    # The rest of the question matches STALL well, so falling back to vector search would answer.
+    llm = scripted([STALL_CLAIM])
+
+    result = ask(docs, f"{QUESTION} See recall 99V999000.", SearchFilters(), llm)
+
+    assert result.abstain_reason == "weak_retrieval"
+    assert result.trace.hits == []
+    assert llm.calls == []

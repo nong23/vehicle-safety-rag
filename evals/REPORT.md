@@ -131,6 +131,8 @@ The judge rejected 8 claims and was right to do so when checked against their do
 
 1. As it stands, the AI RAG system is mostly accurate and answers questions correctly, but most answers just restate the question. This makes those answers simply correct, not informative. When a question needs details, the thin answers turn into wrong ones: a13 and a40 on dev, and the 3 wrong test answers from Section 3. All of these missed the recall information the question asked for.
 2. The current version can take in exact recall IDs, but it can't match them using embeddings because embeddings capture meaning and recall IDs don't have any. For example t06 was refused by a gate because vector search couldn't find the recall document. I need to have the system utilize keyword search when it receives exact IDs instead of vector search using embeddings.
+
+   **Fixed after this evaluation.** A question that names a recall ID now looks that recall up directly, and the judge still checks the answer. Rerunning only the three affected questions: t02 and t06, both refused before, are now answered correctly, and t10 (a recall ID that doesn't exist) is still refused. The tables above are unchanged, because the fix was made after seeing the test results. Results: `results/recall-ids-test.jsonl` and `results/recall-ids-dev.jsonl`.
 3. I used a small test set, which isn't as reliable as using a larger test set, as more data would help reveal the system's accuracy more closely. Furthermore, there was only one grader (me) and one question is only worth about 3.4 points on test accuracy (1 of 29) and about 6 points on the dev search scores (1 of 17).
 4. I picked the threshold 0.82 for min_similarity using 25 questions. The range for the optimal threshold was only 0.03 wide and it depended on one question (u10). If I used a larger set of questions, the optimal threshold for min_similarity could change.
 
@@ -146,4 +148,6 @@ python -m evals.label dev-final answers
 python -m evals.label test-final claims
 python -m evals.label test-final answers
 python -m evals.report
+python -m evals.run_full recall-ids-test --split test --ids t02 t10
+python -m evals.run_full recall-ids-dev --ids t06
 ```
