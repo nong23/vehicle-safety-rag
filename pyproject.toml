@@ -19,7 +19,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+mcp = ["mcp>=2.4.1"]
 dev = [
+    "vsrag[mcp]",
     "httpx>=0.28.1",
     "pytest>=9.2.0",
     "ruff>=0.17.4",
